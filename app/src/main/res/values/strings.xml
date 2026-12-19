@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">PayLoop</string>
 
-    <string name="tab_home">홈</string>
+    <string name="tab_all">전체</string>
     <string name="tab_received_history">받은 기록</string>
     <string name="tab_sent_history">보낸 기록</string>
     <string name="tab_setting">설정</string>

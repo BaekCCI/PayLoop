@@ -21,7 +21,7 @@ private data class PayLoopTab(
 
 private val tabs =
     listOf(
-        PayLoopTab(PayLoopKey.Home, R.string.tab_home, R.drawable.ic_home),
+        PayLoopTab(PayLoopKey.All, R.string.tab_all, R.drawable.ic_all),
         PayLoopTab(PayLoopKey.ReceivedHistory, R.string.tab_received_history, R.drawable.ic_income),
         PayLoopTab(PayLoopKey.SentHistory, R.string.tab_sent_history, R.drawable.ic_expense),
         PayLoopTab(PayLoopKey.Setting, R.string.tab_setting, R.drawable.ic_setting),

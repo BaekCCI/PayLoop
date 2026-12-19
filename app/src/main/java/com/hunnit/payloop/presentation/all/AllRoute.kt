@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.home
+package com.hunnit.payloop.presentation.all
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,24 +10,24 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 
 @Composable
-fun HomeRoute() {
-    HomeScreen()
+fun AllRoute() {
+    AllScreen()
 }
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
+fun AllScreen(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = "홈 화면")
+        Text(text = "전체 화면")
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun HomeScreenPreview() {
+private fun AllScreenPreview() {
     PayLoopTheme {
-        HomeScreen()
+        AllScreen()
     }
 }
