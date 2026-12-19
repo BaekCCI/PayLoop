@@ -5,4 +5,17 @@
     <string name="tab_received_history">받은 기록</string>
     <string name="tab_sent_history">보낸 기록</string>
     <string name="tab_setting">설정</string>
+
+    <string name="all_segment_all_records">전체 기록</string>
+    <string name="all_segment_people">사람별</string>
+    <string name="all_filter_filter">필터</string>
+    <string name="all_sort_latest">최신순</string>
+    <string name="all_sort_oldest">오래된 순</string>
+    <string name="all_sort_highest_amount">높은 금액 순</string>
+    <string name="all_sort_lowest_amount">낮은 금액 순</string>
+    <string name="all_person_total_label">총 합계</string>
+    <string name="all_person_duplicate_badge">동명이인 %1$d</string>
+
+    <string name="cd_search">검색</string>
+    <string name="cd_add_record">기록 추가</string>
 </resources>

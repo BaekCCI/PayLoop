@@ -1,33 +1,221 @@
 package com.hunnit.payloop.presentation.all
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.hunnit.payloop.R
+import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 
 @Composable
 fun AllRoute() {
-    AllScreen()
+    AllScreen(records = sampleAllRecords(), people = sampleAllPeople())
 }
 
 @Composable
-fun AllScreen(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = "전체 화면")
+fun AllScreen(
+    records: List<AllRecordUiModel>,
+    people: List<AllPersonUiModel>,
+    modifier: Modifier = Modifier,
+) {
+    var selectedSegment by remember { mutableStateOf(AllSegment.ALL_RECORDS) }
+    var selectedSort by remember { mutableStateOf(AllSortOption.LATEST) }
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                PayLoopTopAppBar(title = stringResource(R.string.app_name), onSearchClick = {})
+                PayLoopSegmentedControl(
+                    segments = AllSegment.entries.map { stringResource(it.labelRes) },
+                    selectedIndex = selectedSegment.ordinal,
+                    onSegmentSelected = { selectedSegment = AllSegment.entries[it] },
+                    modifier =
+                        Modifier.padding(
+                            horizontal = PayLoopSpacing.screenMargin,
+                            vertical = PayLoopSpacing.itemSpacing,
+                        ),
+                )
+                Row(
+                    modifier =
+                        Modifier
+                            .padding(horizontal = PayLoopSpacing.screenMargin)
+                            .padding(bottom = PayLoopSpacing.sectionSpacingMin),
+                    horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                ) {
+                    AllFilterChip(
+                        label = stringResource(selectedSort.labelRes),
+                        iconRes = R.drawable.ic_sort,
+                        onClick = {},
+                    )
+                    AllFilterChip(
+                        label = stringResource(R.string.all_filter_filter),
+                        iconRes = R.drawable.ic_filter,
+                        onClick = {},
+                    )
+                }
+            }
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {},
+                containerColor = MaterialTheme.colorScheme.primary,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_add),
+                    contentDescription = stringResource(R.string.cd_add_record),
+                )
+            }
+        },
+    ) { innerPadding ->
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(horizontal = PayLoopSpacing.screenMargin),
+        ) {
+            if (selectedSegment == AllSegment.ALL_RECORDS) {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                    contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
+                ) {
+                    items(records, key = { it.id }) { record ->
+                        AllRecordListItem(
+                            name = record.name,
+                            subtitle = record.subtitle,
+                            amountText = record.amountText,
+                            direction = record.direction,
+                            onClick = {},
+                        )
+                    }
+                }
+            } else {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                    contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
+                ) {
+                    items(people, key = { it.id }) { person ->
+                        AllPersonListItem(
+                            name = person.name,
+                            relationship = person.relationship,
+                            totalAmountText = person.totalAmountText,
+                            balanceColor = person.balanceColor,
+                            duplicateCount = person.duplicateCount,
+                            onClick = {},
+                        )
+                    }
+                }
+            }
+        }
     }
 }
+
+private fun sampleAllRecords() =
+    listOf(
+        AllRecordUiModel(
+            id = "1",
+            name = "박지훈",
+            subtitle = "민준 결혼식 · 2026.11.08",
+            amountText = "₩100,000",
+            direction = RecordDirection.RECEIVED,
+        ),
+        AllRecordUiModel(
+            id = "2",
+            name = "정하율",
+            subtitle = "결혼식 · 2026.12.14",
+            amountText = "₩100,000",
+            direction = RecordDirection.SENT,
+        ),
+        AllRecordUiModel(
+            id = "3",
+            name = "이서연",
+            subtitle = "민준 결혼식 · 2026.11.08",
+            amountText = "₩50,000",
+            direction = RecordDirection.RECEIVED,
+        ),
+        AllRecordUiModel(
+            id = "4",
+            name = "윤서아",
+            subtitle = "돌잔치 · 2026.11.30",
+            amountText = "₩50,000",
+            direction = RecordDirection.SENT,
+        ),
+        AllRecordUiModel(
+            id = "5",
+            name = "최민호 · 수진",
+            subtitle = "민준 결혼식 · 2026.11.08",
+            amountText = "₩200,000",
+            direction = RecordDirection.RECEIVED,
+        ),
+    )
+
+private fun sampleAllPeople() =
+    listOf(
+        AllPersonUiModel(
+            id = "1",
+            name = "박지훈",
+            relationship = "대학 동기",
+            totalAmountText = "₩350,000",
+            balanceColor = RecordDirection.RECEIVED,
+        ),
+        AllPersonUiModel(
+            id = "2",
+            name = "이서연",
+            relationship = "회사 동료",
+            totalAmountText = "₩50,000",
+            balanceColor = RecordDirection.SENT,
+        ),
+        AllPersonUiModel(
+            id = "3",
+            name = "최민호",
+            relationship = "고모부",
+            totalAmountText = "₩200,000",
+            balanceColor = RecordDirection.RECEIVED,
+            duplicateCount = 2,
+        ),
+        AllPersonUiModel(
+            id = "4",
+            name = "김하은",
+            relationship = "사촌",
+            totalAmountText = "₩100,000",
+            balanceColor = RecordDirection.RECEIVED,
+        ),
+        AllPersonUiModel(
+            id = "5",
+            name = "정하율",
+            relationship = "친구",
+            totalAmountText = "₩100,000",
+            balanceColor = RecordDirection.RECEIVED,
+        ),
+    )
 
 @Preview(showBackground = true)
 @Composable
 private fun AllScreenPreview() {
     PayLoopTheme {
-        AllScreen()
+        AllScreen(records = sampleAllRecords(), people = sampleAllPeople())
     }
 }
