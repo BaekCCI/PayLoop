@@ -15,4 +15,5 @@ val PayLoopShapes =
 object PayLoopExtraShapes {
     val pill = RoundedCornerShape(percent = 50)
     val bottomSheetTop = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+    val ctaButton = RoundedCornerShape(16.dp)
 }

@@ -12,4 +12,5 @@ object PayLoopSpacing {
     val sectionSpacingMax = 20.dp
     val topAppBarHeight = 44.dp
     val navigationBarHeight = 83.dp
+    val ctaButtonPaddingVertical = 16.dp
 }
