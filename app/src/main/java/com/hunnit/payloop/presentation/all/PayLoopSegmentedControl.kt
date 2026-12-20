@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -49,7 +50,8 @@ fun PayLoopSegmentedControl(
                                     MaterialTheme.colorScheme.surfaceContainerHighest
                                 },
                             shape = PayLoopExtraShapes.pill,
-                        ).selectable(
+                        ).clip(PayLoopExtraShapes.pill)
+                        .selectable(
                             selected = selected,
                             onClick = { onSegmentSelected(index) },
                             role = Role.Tab,
