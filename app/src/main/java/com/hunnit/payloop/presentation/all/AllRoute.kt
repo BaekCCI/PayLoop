@@ -1,5 +1,6 @@
 package com.hunnit.payloop.presentation.all
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,6 +33,10 @@ import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 import com.hunnit.payloop.presentation.all.search.AllSearchRoute
 
 private val FabMargin = 16.dp
+private val ListTopFadeHeight = 24.dp
+
+// TODO: 실제 기록 중 가장 큰 금액으로 교체
+private const val ALL_FILTER_AMOUNT_RANGE_MAX_PLACEHOLDER = 1_000_000L
 
 @Composable
 fun AllRoute() {
@@ -55,6 +62,11 @@ fun AllScreen(
     var selectedSegment by remember { mutableStateOf(AllSegment.ALL_RECORDS) }
     var selectedSort by remember { mutableStateOf(AllSortOption.LATEST) }
     var showSortSheet by remember { mutableStateOf(false) }
+    var selectedCategories by remember { mutableStateOf(emptySet<AllFilterCategory>()) }
+    var selectedDirection by remember { mutableStateOf<RecordDirection?>(null) }
+    var selectedMinAmount by remember { mutableStateOf<Long?>(null) }
+    var selectedMaxAmount by remember { mutableStateOf<Long?>(null) }
+    var showFilterSheet by remember { mutableStateOf(false) }
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -84,14 +96,32 @@ fun AllScreen(
                         records = records,
                         selectedSort = selectedSort,
                         onSortClick = { showSortSheet = true },
+                        onFilterClick = { showFilterSheet = true },
                     )
                 } else {
                     AllPeopleList(
                         people = people,
                         selectedSort = selectedSort,
                         onSortClick = { showSortSheet = true },
+                        onFilterClick = { showFilterSheet = true },
                     )
                 }
+                Box(
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .height(ListTopFadeHeight)
+                            .background(
+                                Brush.verticalGradient(
+                                    colors =
+                                        listOf(
+                                            MaterialTheme.colorScheme.surface,
+                                            MaterialTheme.colorScheme.surface.copy(alpha = 0f),
+                                        ),
+                                ),
+                            ),
+                )
             }
         }
         FloatingActionButton(
@@ -119,6 +149,24 @@ fun AllScreen(
             onDismissRequest = { showSortSheet = false },
         )
     }
+
+    if (showFilterSheet) {
+        AllFilterBottomSheet(
+            selectedCategories = selectedCategories,
+            selectedDirection = selectedDirection,
+            selectedMinAmount = selectedMinAmount,
+            selectedMaxAmount = selectedMaxAmount,
+            amountRangeMax = ALL_FILTER_AMOUNT_RANGE_MAX_PLACEHOLDER,
+            onApply = { categories, direction, minAmount, maxAmount ->
+                selectedCategories = categories
+                selectedDirection = direction
+                selectedMinAmount = minAmount
+                selectedMaxAmount = maxAmount
+                showFilterSheet = false
+            },
+            onDismissRequest = { showFilterSheet = false },
+        )
+    }
 }
 
 @Composable
@@ -126,6 +174,7 @@ private fun AllRecordsList(
     records: List<AllRecordUiModel>,
     selectedSort: AllSortOption,
     onSortClick: () -> Unit,
+    onFilterClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -134,7 +183,7 @@ private fun AllRecordsList(
         contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
     ) {
         item {
-            AllFilterChipRow(selectedSort = selectedSort, onSortClick = onSortClick)
+            AllFilterChipRow(selectedSort = selectedSort, onSortClick = onSortClick, onFilterClick = onFilterClick)
         }
         items(records, key = { it.id }) { record ->
             AllRecordListItem(
@@ -153,6 +202,7 @@ private fun AllPeopleList(
     people: List<AllPersonUiModel>,
     selectedSort: AllSortOption,
     onSortClick: () -> Unit,
+    onFilterClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -161,7 +211,7 @@ private fun AllPeopleList(
         contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
     ) {
         item {
-            AllFilterChipRow(selectedSort = selectedSort, onSortClick = onSortClick)
+            AllFilterChipRow(selectedSort = selectedSort, onSortClick = onSortClick, onFilterClick = onFilterClick)
         }
         items(people, key = { it.id }) { person ->
             AllPersonListItem(
@@ -180,6 +230,7 @@ private fun AllPeopleList(
 private fun AllFilterChipRow(
     selectedSort: AllSortOption,
     onSortClick: () -> Unit,
+    onFilterClick: () -> Unit,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
@@ -192,7 +243,7 @@ private fun AllFilterChipRow(
         AllFilterChip(
             label = stringResource(R.string.all_filter_filter),
             iconRes = R.drawable.ic_filter,
-            onClick = {},
+            onClick = onFilterClick,
         )
     }
 }

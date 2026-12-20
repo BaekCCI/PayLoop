@@ -15,6 +15,20 @@
     <string name="all_sort_lowest_amount">금액 낮은순</string>
     <string name="all_sort_title">정렬</string>
     <string name="all_sort_apply">적용하기</string>
+    <string name="all_filter_title">필터</string>
+    <string name="all_filter_category_label">카테고리</string>
+    <string name="all_filter_category_wedding">결혼식</string>
+    <string name="all_filter_category_first_birthday">돌잔치</string>
+    <string name="all_filter_category_funeral">장례식</string>
+    <string name="all_filter_category_other">기타</string>
+    <string name="all_filter_direction_label">구분</string>
+    <string name="all_filter_direction_all">전체</string>
+    <string name="all_filter_direction_received">받음</string>
+    <string name="all_filter_direction_sent">보냄</string>
+    <string name="all_filter_amount_label">금액</string>
+    <string name="all_filter_amount_separator">~</string>
+    <string name="all_filter_reset">초기화</string>
+    <string name="all_filter_apply">적용</string>
     <string name="all_person_total_label">총 합계</string>
     <string name="all_person_duplicate_badge">동명이인 %1$d</string>
 
