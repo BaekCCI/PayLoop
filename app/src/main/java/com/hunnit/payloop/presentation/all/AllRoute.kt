@@ -83,20 +83,7 @@ fun AllScreen(
                         contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
                     ) {
                         item {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                            ) {
-                                AllFilterChip(
-                                    label = stringResource(selectedSort.labelRes),
-                                    iconRes = R.drawable.ic_sort,
-                                    onClick = {},
-                                )
-                                AllFilterChip(
-                                    label = stringResource(R.string.all_filter_filter),
-                                    iconRes = R.drawable.ic_filter,
-                                    onClick = {},
-                                )
-                            }
+                            AllFilterChipRow(selectedSort = selectedSort)
                         }
                         items(records, key = { it.id }) { record ->
                             AllRecordListItem(
@@ -113,6 +100,9 @@ fun AllScreen(
                         verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
                         contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
                     ) {
+                        item {
+                            AllFilterChipRow(selectedSort = selectedSort)
+                        }
                         items(people, key = { it.id }) { person ->
                             AllPersonListItem(
                                 name = person.name,
@@ -137,6 +127,24 @@ fun AllScreen(
                 contentDescription = stringResource(R.string.cd_add_record),
             )
         }
+    }
+}
+
+@Composable
+private fun AllFilterChipRow(selectedSort: AllSortOption) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+    ) {
+        AllFilterChip(
+            label = stringResource(selectedSort.labelRes),
+            iconRes = R.drawable.ic_sort,
+            onClick = {},
+        )
+        AllFilterChip(
+            label = stringResource(R.string.all_filter_filter),
+            iconRes = R.drawable.ic_filter,
+            onClick = {},
+        )
     }
 }
 
