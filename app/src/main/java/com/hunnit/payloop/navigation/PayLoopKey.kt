@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface PayLoopKey : NavKey {
     @Serializable
-    data object Home : PayLoopKey
+    data object All : PayLoopKey
 
     @Serializable
     data object ReceivedHistory : PayLoopKey

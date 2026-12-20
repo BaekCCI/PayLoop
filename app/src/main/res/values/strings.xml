@@ -1,8 +1,41 @@
 <resources>
     <string name="app_name">PayLoop</string>
 
-    <string name="tab_home">홈</string>
+    <string name="tab_all">전체</string>
     <string name="tab_received_history">받은 기록</string>
     <string name="tab_sent_history">보낸 기록</string>
     <string name="tab_setting">설정</string>
+
+    <string name="all_segment_all_records">전체 기록</string>
+    <string name="all_segment_people">사람별</string>
+    <string name="all_filter_filter">필터</string>
+    <string name="all_sort_latest">최신순</string>
+    <string name="all_sort_oldest">오래된순</string>
+    <string name="all_sort_highest_amount">금액 높은순</string>
+    <string name="all_sort_lowest_amount">금액 낮은순</string>
+    <string name="all_sort_title">정렬</string>
+    <string name="all_sort_apply">적용하기</string>
+    <string name="all_filter_title">필터</string>
+    <string name="all_filter_category_label">카테고리</string>
+    <string name="all_filter_category_wedding">결혼식</string>
+    <string name="all_filter_category_first_birthday">돌잔치</string>
+    <string name="all_filter_category_funeral">장례식</string>
+    <string name="all_filter_category_other">기타</string>
+    <string name="all_filter_direction_label">구분</string>
+    <string name="all_filter_direction_all">전체</string>
+    <string name="all_filter_direction_received">받음</string>
+    <string name="all_filter_direction_sent">보냄</string>
+    <string name="all_filter_amount_label">금액</string>
+    <string name="all_filter_amount_separator">~</string>
+    <string name="all_filter_reset">초기화</string>
+    <string name="all_filter_apply">적용</string>
+    <string name="all_person_total_label">총 합계</string>
+    <string name="all_person_duplicate_badge">동명이인 %1$d</string>
+
+    <string name="cd_search">검색</string>
+    <string name="cd_add_record">기록 추가</string>
+    <string name="cd_back">뒤로가기</string>
+
+    <string name="all_search_placeholder">이름으로 검색</string>
+    <string name="all_search_result_count">검색 결과 %1$d건</string>
 </resources>

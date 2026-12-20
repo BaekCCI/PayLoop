@@ -12,4 +12,22 @@ object PayLoopSpacing {
     val sectionSpacingMax = 20.dp
     val topAppBarHeight = 44.dp
     val navigationBarHeight = 83.dp
+    val ctaButtonPaddingVertical = 16.dp
+    val compactButtonPaddingHorizontal = 18.dp
+    val compactButtonPaddingVertical = 8.dp
+    val segmentOptionPaddingVertical = 10.dp
+    val inputFieldPaddingHorizontal = 16.dp
+    val inputFieldPaddingVertical = 13.dp
+}
+
+object PayLoopSheetSpacing {
+    val contentPaddingTop = 10.dp
+    val contentPaddingBottom = 28.dp
+    val titlePaddingTop = 4.dp
+    val titlePaddingHorizontal = 4.dp
+    val titlePaddingBottom = 10.dp
+    val optionRowPaddingHorizontal = 4.dp
+    val dragHandleWidth = 36.dp
+    val dragHandleHeight = 4.dp
+    val dragHandleVerticalMargin = 8.dp
 }

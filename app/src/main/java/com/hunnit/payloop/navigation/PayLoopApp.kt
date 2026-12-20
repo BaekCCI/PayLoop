@@ -1,5 +1,6 @@
 package com.hunnit.payloop.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -11,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import com.hunnit.payloop.presentation.home.HomeRoute
+import com.hunnit.payloop.presentation.all.AllRoute
 import com.hunnit.payloop.presentation.received.ReceivedHistoryRoute
 import com.hunnit.payloop.presentation.sent.SentHistoryRoute
 import com.hunnit.payloop.presentation.setting.SettingRoute
@@ -25,16 +26,16 @@ private fun rememberPayLoopBackStack(vararg elements: PayLoopKey): NavBackStack<
 
 @Composable
 fun PayLoopApp() {
-    var currentTab by rememberSerializable { mutableStateOf<PayLoopKey>(PayLoopKey.Home) }
+    var currentTab by rememberSerializable { mutableStateOf<PayLoopKey>(PayLoopKey.All) }
 
-    val homeBackStack = rememberPayLoopBackStack(PayLoopKey.Home)
+    val allBackStack = rememberPayLoopBackStack(PayLoopKey.All)
     val receivedBackStack = rememberPayLoopBackStack(PayLoopKey.ReceivedHistory)
     val sentBackStack = rememberPayLoopBackStack(PayLoopKey.SentHistory)
     val settingBackStack = rememberPayLoopBackStack(PayLoopKey.Setting)
 
     val currentBackStack =
         when (currentTab) {
-            PayLoopKey.Home -> homeBackStack
+            PayLoopKey.All -> allBackStack
             PayLoopKey.ReceivedHistory -> receivedBackStack
             PayLoopKey.SentHistory -> sentBackStack
             PayLoopKey.Setting -> settingBackStack
@@ -47,6 +48,7 @@ fun PayLoopApp() {
                 onTabSelected = { currentTab = it },
             )
         },
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->
         NavDisplay(
             backStack = currentBackStack,
@@ -54,7 +56,7 @@ fun PayLoopApp() {
             onBack = { currentBackStack.removeLastOrNull() },
             entryProvider =
                 entryProvider {
-                    entry<PayLoopKey.Home> { HomeRoute() }
+                    entry<PayLoopKey.All> { AllRoute() }
                     entry<PayLoopKey.ReceivedHistory> { ReceivedHistoryRoute() }
                     entry<PayLoopKey.SentHistory> { SentHistoryRoute() }
                     entry<PayLoopKey.Setting> { SettingRoute() }
