@@ -32,7 +32,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.component.ActionButton
+import com.hunnit.payloop.core.designsystem.component.PayLoopDragHandle
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
+import com.hunnit.payloop.core.designsystem.theme.PayLoopSheetSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 
@@ -56,6 +58,7 @@ fun AllSortBottomSheet(
         sheetState = sheetState,
         shape = PayLoopExtraShapes.bottomSheetTop,
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        dragHandle = { PayLoopDragHandle() },
     ) {
         AllSortSheetContent(selectedSort = selectedSort, onApply = onApply)
     }
@@ -69,15 +72,28 @@ private fun AllSortSheetContent(
 ) {
     var pendingSort by remember(selectedSort) { mutableStateOf(selectedSort) }
 
-    Column(modifier = modifier.fillMaxWidth().padding(bottom = PayLoopSpacing.sectionSpacingMin)) {
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(
+                    top = PayLoopSheetSpacing.contentPaddingTop,
+                    bottom = PayLoopSheetSpacing.contentPaddingBottom,
+                ),
+    ) {
         Text(
             text = stringResource(R.string.all_sort_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
             modifier =
                 Modifier
-                    .padding(horizontal = PayLoopSpacing.screenMarginModal)
-                    .padding(bottom = PayLoopSpacing.sectionSpacingMax),
+                    .padding(horizontal = PayLoopSpacing.screenMargin)
+                    .padding(
+                        start = PayLoopSheetSpacing.titlePaddingHorizontal,
+                        end = PayLoopSheetSpacing.titlePaddingHorizontal,
+                        top = PayLoopSheetSpacing.titlePaddingTop,
+                        bottom = PayLoopSheetSpacing.titlePaddingBottom,
+                    ),
         )
         AllSortOption.entries.forEach { option ->
             AllSortOptionRow(
@@ -91,7 +107,7 @@ private fun AllSortSheetContent(
             onClick = { onApply(pendingSort) },
             modifier =
                 Modifier
-                    .padding(horizontal = PayLoopSpacing.screenMarginModal)
+                    .padding(horizontal = PayLoopSpacing.screenMargin)
                     .padding(top = PayLoopSpacing.sectionSpacingMin),
         )
     }
@@ -109,7 +125,11 @@ private fun AllSortOptionRow(
             modifier
                 .fillMaxWidth()
                 .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
-                .padding(horizontal = PayLoopSpacing.screenMarginModal, vertical = PayLoopSpacing.cardPaddingMin),
+                .padding(horizontal = PayLoopSpacing.screenMargin)
+                .padding(
+                    horizontal = PayLoopSheetSpacing.optionRowPaddingHorizontal,
+                    vertical = PayLoopSpacing.cardPaddingMin,
+                ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -110,6 +110,21 @@
 | Dialog Option Row (필터 등 큰 선택 행) | 14dp 0 | 12dp | `padding:14px 0` |
 | Input Field | 13dp 16dp | 12dp | `padding:13px 16px` |
 
+## 4.2 Sheet / Dialog Padding
+
+바텀시트·중앙 다이얼로그 내부 여백. 둘 다 radius 20dp, shadow는 Shadow 섹션 참고.
+
+| 구분 | 항목 | 값 |
+|---|---|---|
+| Bottom Sheet | 컨테이너 padding | 10dp 20dp 28dp (상/좌우/하) |
+| Bottom Sheet | 드래그 핸들 | 36×4dp, 하단 여백 8dp |
+| Bottom Sheet | 타이틀 padding | 4dp 4dp 10dp |
+| Bottom Sheet | 옵션 1행 padding | 14dp 4dp |
+| Center Dialog | 너비 | 310dp (고정) |
+| Center Dialog | 컨테이너 padding | 22dp 20dp |
+
+> 구현 노트: 아트보드에는 드래그 핸들 하단 여백만 명시돼 있어, 상단도 동일하게 8dp로 대칭 적용함.
+
 ## 5. Shadow (Elevation)
 
 | 레벨 | 값 | 적용 |

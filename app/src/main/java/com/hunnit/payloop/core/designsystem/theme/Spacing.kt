@@ -14,3 +14,15 @@ object PayLoopSpacing {
     val navigationBarHeight = 83.dp
     val ctaButtonPaddingVertical = 16.dp
 }
+
+object PayLoopSheetSpacing {
+    val contentPaddingTop = 10.dp
+    val contentPaddingBottom = 28.dp
+    val titlePaddingTop = 4.dp
+    val titlePaddingHorizontal = 4.dp
+    val titlePaddingBottom = 10.dp
+    val optionRowPaddingHorizontal = 4.dp
+    val dragHandleWidth = 36.dp
+    val dragHandleHeight = 4.dp
+    val dragHandleVerticalMargin = 8.dp
+}
