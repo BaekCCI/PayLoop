@@ -13,19 +13,22 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+
+private val FabMargin = 16.dp
 
 @Composable
 fun AllRoute() {
@@ -51,9 +54,8 @@ fun AllScreen(
     var selectedSegment by remember { mutableStateOf(AllSegment.ALL_RECORDS) }
     var selectedSort by remember { mutableStateOf(AllSortOption.LATEST) }
 
-    Scaffold(
-        modifier = modifier,
-        topBar = {
+    Box(modifier = modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -69,74 +71,71 @@ fun AllScreen(
                         ),
                 )
             }
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = {},
-                containerColor = MaterialTheme.colorScheme.primary,
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = PayLoopSpacing.screenMargin),
             ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_add),
-                    contentDescription = stringResource(R.string.cd_add_record),
-                )
-            }
-        },
-    ) { innerPadding ->
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(top = innerPadding.calculateTopPadding())
-                    .padding(horizontal = PayLoopSpacing.screenMargin),
-        ) {
-            if (selectedSegment == AllSegment.ALL_RECORDS) {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                    contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
-                ) {
-                    item {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                        ) {
-                            AllFilterChip(
-                                label = stringResource(selectedSort.labelRes),
-                                iconRes = R.drawable.ic_sort,
-                                onClick = {},
-                            )
-                            AllFilterChip(
-                                label = stringResource(R.string.all_filter_filter),
-                                iconRes = R.drawable.ic_filter,
+                if (selectedSegment == AllSegment.ALL_RECORDS) {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                        contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
+                    ) {
+                        item {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                            ) {
+                                AllFilterChip(
+                                    label = stringResource(selectedSort.labelRes),
+                                    iconRes = R.drawable.ic_sort,
+                                    onClick = {},
+                                )
+                                AllFilterChip(
+                                    label = stringResource(R.string.all_filter_filter),
+                                    iconRes = R.drawable.ic_filter,
+                                    onClick = {},
+                                )
+                            }
+                        }
+                        items(records, key = { it.id }) { record ->
+                            AllRecordListItem(
+                                name = record.name,
+                                subtitle = record.subtitle,
+                                amountText = record.amountText,
+                                direction = record.direction,
                                 onClick = {},
                             )
                         }
                     }
-                    items(records, key = { it.id }) { record ->
-                        AllRecordListItem(
-                            name = record.name,
-                            subtitle = record.subtitle,
-                            amountText = record.amountText,
-                            direction = record.direction,
-                            onClick = {},
-                        )
-                    }
-                }
-            } else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                    contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
-                ) {
-                    items(people, key = { it.id }) { person ->
-                        AllPersonListItem(
-                            name = person.name,
-                            relationship = person.relationship,
-                            totalAmountText = person.totalAmountText,
-                            balanceColor = person.balanceColor,
-                            duplicateCount = person.duplicateCount,
-                            onClick = {},
-                        )
+                } else {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                        contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
+                    ) {
+                        items(people, key = { it.id }) { person ->
+                            AllPersonListItem(
+                                name = person.name,
+                                relationship = person.relationship,
+                                totalAmountText = person.totalAmountText,
+                                balanceColor = person.balanceColor,
+                                duplicateCount = person.duplicateCount,
+                                onClick = {},
+                            )
+                        }
                     }
                 }
             }
+        }
+        FloatingActionButton(
+            onClick = {},
+            modifier = Modifier.align(Alignment.BottomEnd).padding(FabMargin),
+            containerColor = MaterialTheme.colorScheme.primary,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_add),
+                contentDescription = stringResource(R.string.cd_add_record),
+            )
         }
     }
 }
