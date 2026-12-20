@@ -29,13 +29,23 @@ import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 
 @Composable
 fun AllRoute() {
-    AllScreen(records = sampleAllRecords(), people = sampleAllPeople())
+    var showSearch by remember { mutableStateOf(false) }
+    if (showSearch) {
+        AllSearchRoute(onBackClick = { showSearch = false })
+    } else {
+        AllScreen(
+            records = sampleAllRecords(),
+            people = sampleAllPeople(),
+            onSearchClick = { showSearch = true },
+        )
+    }
 }
 
 @Composable
 fun AllScreen(
     records: List<AllRecordUiModel>,
     people: List<AllPersonUiModel>,
+    onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var selectedSegment by remember { mutableStateOf(AllSegment.ALL_RECORDS) }
@@ -47,7 +57,7 @@ fun AllScreen(
             Column(
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                PayLoopTopAppBar(title = stringResource(R.string.app_name), onSearchClick = {})
+                PayLoopTopAppBar(title = stringResource(R.string.app_name), onSearchClick = onSearchClick)
                 PayLoopSegmentedControl(
                     segments = AllSegment.entries.map { stringResource(it.labelRes) },
                     selectedIndex = selectedSegment.ordinal,
@@ -216,6 +226,6 @@ private fun sampleAllPeople() =
 @Composable
 private fun AllScreenPreview() {
     PayLoopTheme {
-        AllScreen(records = sampleAllRecords(), people = sampleAllPeople())
+        AllScreen(records = sampleAllRecords(), people = sampleAllPeople(), onSearchClick = {})
     }
 }

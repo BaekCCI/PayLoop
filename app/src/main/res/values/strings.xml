@@ -18,4 +18,8 @@
 
     <string name="cd_search">검색</string>
     <string name="cd_add_record">기록 추가</string>
+    <string name="cd_back">뒤로가기</string>
+
+    <string name="all_search_placeholder">이름으로 검색</string>
+    <string name="all_search_result_count">검색 결과 %1$d건</string>
 </resources>
