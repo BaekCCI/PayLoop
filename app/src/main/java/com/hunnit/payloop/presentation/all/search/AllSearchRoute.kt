@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all
+package com.hunnit.payloop.presentation.all.search
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +37,9 @@ import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+import com.hunnit.payloop.presentation.all.AllPersonListItem
+import com.hunnit.payloop.presentation.all.AllPersonUiModel
+import com.hunnit.payloop.presentation.all.RecordDirection
 
 private val SearchFieldIconSize = 16.dp
 
