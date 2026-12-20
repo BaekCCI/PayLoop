@@ -3,6 +3,7 @@ package com.hunnit.payloop.core.designsystem.theme
 import androidx.compose.ui.graphics.Color
 
 val Primary = Color(0xFF3182F6)
+val PrimaryPressed = Color(0xFF2970DB)
 val OnPrimary = Color(0xFFFFFFFF)
 
 val Income = Color(0xFF1B64DA)

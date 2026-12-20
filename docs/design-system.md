@@ -121,6 +121,16 @@
 
 (다크모드에서도 동일한 shadow 값 유지 — 배경이 어두워 시각적으로는 더 은은하게 보임)
 
+## 5.1 Button States
+
+CTA 버튼(Primary) 기준 상태별 디자인. radius·패딩·크기는 모든 상태에서 동일하게 유지.
+
+| 상태 | 배경 | 텍스트 | Shadow | 설명 |
+|---|---|---|---|---|
+| Enabled | `#3182F6` (Primary) | `#FFFFFF` (On Primary) | Level 2 | 기본 상태 |
+| Pressed | `#2970DB` (Primary -8% 밝기) | `#FFFFFF` | 없음 (제거) | 눌리는 동안 — 살짝 어둡게 + 그림자 제거로 눌림감 |
+| Disabled | `#F2F4F6` (Divider = outlineVariant) | `#8B95A1` (Muted = onSurfaceVariant) | 없음 | 클릭 불가 — `ButtonDefaults.buttonColors(disabledContainerColor=outlineVariant, disabledContentColor=onSurfaceVariant)` 코드 기준 |
+
 ## 6. Components
 
 | 컴포넌트 | 설명 |
