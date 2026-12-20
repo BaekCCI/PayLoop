@@ -86,7 +86,7 @@ fun AllScreen(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .padding(innerPadding)
+                    .padding(top = innerPadding.calculateTopPadding())
                     .padding(horizontal = PayLoopSpacing.screenMargin),
         ) {
             if (selectedSegment == AllSegment.ALL_RECORDS) {
