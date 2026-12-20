@@ -10,9 +10,11 @@
     <string name="all_segment_people">사람별</string>
     <string name="all_filter_filter">필터</string>
     <string name="all_sort_latest">최신순</string>
-    <string name="all_sort_oldest">오래된 순</string>
-    <string name="all_sort_highest_amount">높은 금액 순</string>
-    <string name="all_sort_lowest_amount">낮은 금액 순</string>
+    <string name="all_sort_oldest">오래된순</string>
+    <string name="all_sort_highest_amount">금액 높은순</string>
+    <string name="all_sort_lowest_amount">금액 낮은순</string>
+    <string name="all_sort_title">정렬</string>
+    <string name="all_sort_apply">적용하기</string>
     <string name="all_person_total_label">총 합계</string>
     <string name="all_person_duplicate_badge">동명이인 %1$d</string>
 

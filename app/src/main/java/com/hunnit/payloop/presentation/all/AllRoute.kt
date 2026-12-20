@@ -54,6 +54,7 @@ fun AllScreen(
 ) {
     var selectedSegment by remember { mutableStateOf(AllSegment.ALL_RECORDS) }
     var selectedSort by remember { mutableStateOf(AllSortOption.LATEST) }
+    var showSortSheet by remember { mutableStateOf(false) }
 
     Box(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -79,9 +80,17 @@ fun AllScreen(
                         .padding(horizontal = PayLoopSpacing.screenMargin),
             ) {
                 if (selectedSegment == AllSegment.ALL_RECORDS) {
-                    AllRecordsList(records = records, selectedSort = selectedSort)
+                    AllRecordsList(
+                        records = records,
+                        selectedSort = selectedSort,
+                        onSortClick = { showSortSheet = true },
+                    )
                 } else {
-                    AllPeopleList(people = people, selectedSort = selectedSort)
+                    AllPeopleList(
+                        people = people,
+                        selectedSort = selectedSort,
+                        onSortClick = { showSortSheet = true },
+                    )
                 }
             }
         }
@@ -99,12 +108,24 @@ fun AllScreen(
             )
         }
     }
+
+    if (showSortSheet) {
+        AllSortBottomSheet(
+            selectedSort = selectedSort,
+            onApply = { newSort ->
+                selectedSort = newSort
+                showSortSheet = false
+            },
+            onDismissRequest = { showSortSheet = false },
+        )
+    }
 }
 
 @Composable
 private fun AllRecordsList(
     records: List<AllRecordUiModel>,
     selectedSort: AllSortOption,
+    onSortClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -113,7 +134,7 @@ private fun AllRecordsList(
         contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
     ) {
         item {
-            AllFilterChipRow(selectedSort = selectedSort)
+            AllFilterChipRow(selectedSort = selectedSort, onSortClick = onSortClick)
         }
         items(records, key = { it.id }) { record ->
             AllRecordListItem(
@@ -131,6 +152,7 @@ private fun AllRecordsList(
 private fun AllPeopleList(
     people: List<AllPersonUiModel>,
     selectedSort: AllSortOption,
+    onSortClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -139,7 +161,7 @@ private fun AllPeopleList(
         contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
     ) {
         item {
-            AllFilterChipRow(selectedSort = selectedSort)
+            AllFilterChipRow(selectedSort = selectedSort, onSortClick = onSortClick)
         }
         items(people, key = { it.id }) { person ->
             AllPersonListItem(
@@ -155,14 +177,17 @@ private fun AllPeopleList(
 }
 
 @Composable
-private fun AllFilterChipRow(selectedSort: AllSortOption) {
+private fun AllFilterChipRow(
+    selectedSort: AllSortOption,
+    onSortClick: () -> Unit,
+) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
     ) {
         AllFilterChip(
             label = stringResource(selectedSort.labelRes),
             iconRes = R.drawable.ic_sort,
-            onClick = {},
+            onClick = onSortClick,
         )
         AllFilterChip(
             label = stringResource(R.string.all_filter_filter),
