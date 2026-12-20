@@ -78,53 +78,76 @@ fun AllScreen(
                         .padding(horizontal = PayLoopSpacing.screenMargin),
             ) {
                 if (selectedSegment == AllSegment.ALL_RECORDS) {
-                    LazyColumn(
-                        verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                        contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
-                    ) {
-                        item {
-                            AllFilterChipRow(selectedSort = selectedSort)
-                        }
-                        items(records, key = { it.id }) { record ->
-                            AllRecordListItem(
-                                name = record.name,
-                                subtitle = record.subtitle,
-                                amountText = record.amountText,
-                                direction = record.direction,
-                                onClick = {},
-                            )
-                        }
-                    }
+                    AllRecordsList(records = records, selectedSort = selectedSort)
                 } else {
-                    LazyColumn(
-                        verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                        contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
-                    ) {
-                        item {
-                            AllFilterChipRow(selectedSort = selectedSort)
-                        }
-                        items(people, key = { it.id }) { person ->
-                            AllPersonListItem(
-                                name = person.name,
-                                relationship = person.relationship,
-                                totalAmountText = person.totalAmountText,
-                                balanceColor = person.balanceColor,
-                                duplicateCount = person.duplicateCount,
-                                onClick = {},
-                            )
-                        }
-                    }
+                    AllPeopleList(people = people, selectedSort = selectedSort)
                 }
             }
         }
         FloatingActionButton(
             onClick = {},
-            modifier = Modifier.align(Alignment.BottomEnd).padding(FabMargin),
+            modifier =
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(FabMargin),
             containerColor = MaterialTheme.colorScheme.primary,
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_add),
                 contentDescription = stringResource(R.string.cd_add_record),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AllRecordsList(
+    records: List<AllRecordUiModel>,
+    selectedSort: AllSortOption,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+        contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
+    ) {
+        item {
+            AllFilterChipRow(selectedSort = selectedSort)
+        }
+        items(records, key = { it.id }) { record ->
+            AllRecordListItem(
+                name = record.name,
+                subtitle = record.subtitle,
+                amountText = record.amountText,
+                direction = record.direction,
+                onClick = {},
+            )
+        }
+    }
+}
+
+@Composable
+private fun AllPeopleList(
+    people: List<AllPersonUiModel>,
+    selectedSort: AllSortOption,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+        contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
+    ) {
+        item {
+            AllFilterChipRow(selectedSort = selectedSort)
+        }
+        items(people, key = { it.id }) { person ->
+            AllPersonListItem(
+                name = person.name,
+                relationship = person.relationship,
+                totalAmountText = person.totalAmountText,
+                balanceColor = person.balanceColor,
+                duplicateCount = person.duplicateCount,
+                onClick = {},
             )
         }
     }
