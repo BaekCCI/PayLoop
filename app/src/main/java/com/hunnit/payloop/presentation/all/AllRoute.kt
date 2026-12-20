@@ -68,24 +68,6 @@ fun AllScreen(
                             vertical = PayLoopSpacing.itemSpacing,
                         ),
                 )
-                Row(
-                    modifier =
-                        Modifier
-                            .padding(horizontal = PayLoopSpacing.screenMargin)
-                            .padding(bottom = PayLoopSpacing.sectionSpacingMin),
-                    horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                ) {
-                    AllFilterChip(
-                        label = stringResource(selectedSort.labelRes),
-                        iconRes = R.drawable.ic_sort,
-                        onClick = {},
-                    )
-                    AllFilterChip(
-                        label = stringResource(R.string.all_filter_filter),
-                        iconRes = R.drawable.ic_filter,
-                        onClick = {},
-                    )
-                }
             }
         },
         floatingActionButton = {
@@ -112,6 +94,22 @@ fun AllScreen(
                     verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
                     contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
                 ) {
+                    item {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                        ) {
+                            AllFilterChip(
+                                label = stringResource(selectedSort.labelRes),
+                                iconRes = R.drawable.ic_sort,
+                                onClick = {},
+                            )
+                            AllFilterChip(
+                                label = stringResource(R.string.all_filter_filter),
+                                iconRes = R.drawable.ic_filter,
+                                onClick = {},
+                            )
+                        }
+                    }
                     items(records, key = { it.id }) { record ->
                         AllRecordListItem(
                             name = record.name,
@@ -175,6 +173,41 @@ private fun sampleAllRecords() =
         ),
         AllRecordUiModel(
             id = "5",
+            name = "최민호 · 수진",
+            subtitle = "민준 결혼식 · 2026.11.08",
+            amountText = "₩200,000",
+            direction = RecordDirection.RECEIVED,
+        ),
+        AllRecordUiModel(
+            id = "6",
+            name = "박지훈",
+            subtitle = "민준 결혼식 · 2026.11.08",
+            amountText = "₩100,000",
+            direction = RecordDirection.RECEIVED,
+        ),
+        AllRecordUiModel(
+            id = "7",
+            name = "정하율",
+            subtitle = "결혼식 · 2026.12.14",
+            amountText = "₩100,000",
+            direction = RecordDirection.SENT,
+        ),
+        AllRecordUiModel(
+            id = "8",
+            name = "이서연",
+            subtitle = "민준 결혼식 · 2026.11.08",
+            amountText = "₩50,000",
+            direction = RecordDirection.RECEIVED,
+        ),
+        AllRecordUiModel(
+            id = "9",
+            name = "윤서아",
+            subtitle = "돌잔치 · 2026.11.30",
+            amountText = "₩50,000",
+            direction = RecordDirection.SENT,
+        ),
+        AllRecordUiModel(
+            id = "10",
             name = "최민호 · 수진",
             subtitle = "민준 결혼식 · 2026.11.08",
             amountText = "₩200,000",
