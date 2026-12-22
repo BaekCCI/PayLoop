@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -45,19 +43,30 @@ private val SummaryStatHorizontalPadding = 14.dp
 private val SummaryStatVerticalPadding = 12.dp
 private val RecordDirectionIconSize = 16.dp
 private val PersonNameRelationshipSpacing = 6.dp
+private val PersonEditIconButtonSize = 28.dp
 
 @Composable
 fun PersonDetailRoute(
     person: PersonDetailUiModel,
     onBackClick: () -> Unit,
 ) {
-    PersonDetailScreen(
-        person = person,
-        onBackClick = onBackClick,
-        onEditClick = {},
-        onDeleteClick = {},
-        onRecordClick = {},
-    )
+    var showEditScreen by remember { mutableStateOf(false) }
+
+    if (showEditScreen) {
+        PersonEditRoute(
+            person = person,
+            onCloseClick = { showEditScreen = false },
+            onSaveClick = { showEditScreen = false },
+            onDeleteClick = {},
+        )
+    } else {
+        PersonDetailScreen(
+            person = person,
+            onBackClick = onBackClick,
+            onEditClick = { showEditScreen = true },
+            onRecordClick = {},
+        )
+    }
 }
 
 @Composable
@@ -65,7 +74,6 @@ fun PersonDetailScreen(
     person: PersonDetailUiModel,
     onBackClick: () -> Unit,
     onEditClick: () -> Unit,
-    onDeleteClick: () -> Unit,
     onRecordClick: (AllRecordUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -79,11 +87,7 @@ fun PersonDetailScreen(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        PersonDetailTopAppBar(
-            onBackClick = onBackClick,
-            onEditClick = onEditClick,
-            onDeleteClick = onDeleteClick,
-        )
+        PersonDetailTopAppBar(onBackClick = onBackClick)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMax),
@@ -92,6 +96,7 @@ fun PersonDetailScreen(
             item {
                 PersonSummarySection(
                     person = person,
+                    onEditClick = onEditClick,
                     modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
                 )
             }
@@ -148,12 +153,8 @@ private fun PersonHistoryFilterButton(
 @Composable
 private fun PersonDetailTopAppBar(
     onBackClick: () -> Unit,
-    onEditClick: () -> Unit,
-    onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showMenu by remember { mutableStateOf(false) }
-
     Row(
         modifier =
             modifier
@@ -162,7 +163,6 @@ private fun PersonDetailTopAppBar(
                 .height(PayLoopSpacing.topAppBarHeight)
                 .padding(horizontal = PayLoopSpacing.screenMarginModal),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         IconButton(onClick = onBackClick) {
             Icon(
@@ -171,37 +171,13 @@ private fun PersonDetailTopAppBar(
                 tint = MaterialTheme.colorScheme.onSurface,
             )
         }
-        Column {
-            IconButton(onClick = { showMenu = true }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_more),
-                    contentDescription = stringResource(R.string.cd_more_options),
-                    tint = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                DropdownMenuItem(
-                    text = { Text(text = stringResource(R.string.person_detail_menu_edit)) },
-                    onClick = {
-                        showMenu = false
-                        onEditClick()
-                    },
-                )
-                DropdownMenuItem(
-                    text = { Text(text = stringResource(R.string.person_detail_menu_delete)) },
-                    onClick = {
-                        showMenu = false
-                        onDeleteClick()
-                    },
-                )
-            }
-        }
     }
 }
 
 @Composable
 private fun PersonSummarySection(
     person: PersonDetailUiModel,
+    onEditClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -212,11 +188,27 @@ private fun PersonSummarySection(
             modifier = Modifier.padding(vertical = PayLoopSpacing.cardPaddingMin),
             verticalArrangement = Arrangement.spacedBy(PersonNameRelationshipSpacing),
         ) {
-            Text(
-                text = person.name,
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = person.name,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                IconButton(
+                    onClick = onEditClick,
+                    modifier = Modifier.size(PersonEditIconButtonSize),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_edit),
+                        contentDescription = stringResource(R.string.cd_edit),
+                        modifier = Modifier.size(RecordDirectionIconSize),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             Text(
                 text = person.relationship,
                 style = MaterialTheme.typography.bodySmall,
@@ -398,7 +390,6 @@ private fun samplePersonDetail() =
         relationship = "대학 동기",
         receivedTotalText = "₩350,000",
         sentTotalText = "₩100,000",
-        recommendedAmountText = "₩100,000",
         records = samplePersonDetailRecords(),
     )
 
@@ -410,7 +401,6 @@ private fun PersonDetailScreenPreview() {
             person = samplePersonDetail(),
             onBackClick = {},
             onEditClick = {},
-            onDeleteClick = {},
             onRecordClick = {},
         )
     }
