@@ -51,13 +51,16 @@ fun PayLoopApp() {
             PayLoopTab.SENT_HISTORY -> sentBackStack
             PayLoopTab.SETTING -> settingBackStack
         }
+    val isRootScreen = currentBackStack.lastOrNull() == currentTab.rootKey
 
     Scaffold(
         bottomBar = {
-            PayLoopBottomBar(
-                currentTab = currentTab,
-                onTabSelected = { currentTab = it },
-            )
+            if (isRootScreen) {
+                PayLoopBottomBar(
+                    currentTab = currentTab,
+                    onTabSelected = { currentTab = it },
+                )
+            }
         },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->
