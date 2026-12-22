@@ -1,0 +1,105 @@
+package com.hunnit.payloop.presentation.sent
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import java.time.LocalDate
+
+private enum class SentAddRecordStep(
+    val stepNumber: Int,
+) {
+    NAME(1),
+    AMOUNT(2),
+    DETAILS(3),
+}
+
+private const val SENT_ADD_RECORD_TOTAL_STEPS = 3
+private const val PROGRESS_ANIMATION_DURATION_MILLIS = 300
+
+@Composable
+fun SentAddRecordRoute(
+    onCloseClick: () -> Unit,
+    onSaveClick: (SentRecordUiModel) -> Unit,
+) {
+    var step by remember { mutableStateOf(SentAddRecordStep.NAME) }
+    var name by remember { mutableStateOf("") }
+    var relationship by remember { mutableStateOf("") }
+    var amountText by remember { mutableStateOf("") }
+    var selectedDate by remember { mutableStateOf(LocalDate.now()) }
+    var showDatePicker by remember { mutableStateOf(false) }
+    var category by remember { mutableStateOf(SentEventCategory.WEDDING) }
+    var customCategory by remember { mutableStateOf("") }
+    var memo by remember { mutableStateOf("") }
+
+    val amount = amountText.toLongOrNull() ?: 0L
+    val categoryLabel =
+        if (category == SentEventCategory.CUSTOM) customCategory else stringResource(category.labelRes)
+    val isDetailsValid = category != SentEventCategory.CUSTOM || customCategory.isNotBlank()
+    val progress by
+        animateFloatAsState(
+            targetValue = step.stepNumber / SENT_ADD_RECORD_TOTAL_STEPS.toFloat(),
+            animationSpec = tween(durationMillis = PROGRESS_ANIMATION_DURATION_MILLIS),
+            label = "SentAddRecordStepProgress",
+        )
+
+    when (step) {
+        SentAddRecordStep.NAME ->
+            SentAddRecordNameScreen(
+                name = name,
+                onNameChange = { name = it },
+                relationship = relationship,
+                onRelationshipChange = { relationship = it },
+                progress = progress,
+                onCloseClick = onCloseClick,
+                onNextClick = { step = SentAddRecordStep.AMOUNT },
+            )
+        SentAddRecordStep.AMOUNT ->
+            SentAddRecordAmountScreen(
+                amountText = amountText,
+                onAmountTextChange = { amountText = it.filter(Char::isDigit) },
+                progress = progress,
+                onBackClick = { step = SentAddRecordStep.NAME },
+                onNextClick = { step = SentAddRecordStep.DETAILS },
+            )
+        SentAddRecordStep.DETAILS ->
+            SentAddRecordDetailsScreen(
+                selectedDate = selectedDate,
+                onDateFieldClick = { showDatePicker = true },
+                category = category,
+                onCategoryChange = { category = it },
+                customCategory = customCategory,
+                onCustomCategoryChange = { customCategory = it },
+                memo = memo,
+                onMemoChange = { memo = it },
+                isSaveEnabled = isDetailsValid,
+                progress = progress,
+                onBackClick = { step = SentAddRecordStep.AMOUNT },
+                onSaveClick = {
+                    onSaveClick(
+                        SentRecordUiModel(
+                            id = System.currentTimeMillis().toString(),
+                            name = name,
+                            subtitle = "$categoryLabel · ${selectedDate.toListSubtitleDate()}",
+                            amountText = "₩%,d".format(amount),
+                        ),
+                    )
+                },
+            )
+    }
+
+    if (showDatePicker) {
+        SentAddRecordDatePickerDialog(
+            initialDate = selectedDate,
+            onDismissRequest = { showDatePicker = false },
+            onConfirm = { date ->
+                selectedDate = date
+                showDatePicker = false
+            },
+        )
+    }
+}

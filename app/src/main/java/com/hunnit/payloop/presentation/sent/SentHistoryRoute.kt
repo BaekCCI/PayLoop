@@ -50,13 +50,25 @@ private val FabMargin = 16.dp
 @Composable
 fun SentHistoryRoute() {
     var query by remember { mutableStateOf("") }
+    var records by remember { mutableStateOf(sampleSentRecords()) }
+    var showAddRecord by remember { mutableStateOf(false) }
 
-    SentHistoryScreen(
-        query = query,
-        onQueryChange = { query = it },
-        records = sampleSentRecords(),
-        onAddClick = {},
-    )
+    if (showAddRecord) {
+        SentAddRecordRoute(
+            onCloseClick = { showAddRecord = false },
+            onSaveClick = { newRecord ->
+                records = listOf(newRecord) + records
+                showAddRecord = false
+            },
+        )
+    } else {
+        SentHistoryScreen(
+            query = query,
+            onQueryChange = { query = it },
+            records = records,
+            onAddClick = { showAddRecord = true },
+        )
+    }
 }
 
 @Composable
