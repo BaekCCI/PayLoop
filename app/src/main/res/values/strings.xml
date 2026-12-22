@@ -41,6 +41,11 @@
     <string name="all_search_placeholder">이름으로 검색</string>
     <string name="all_search_result_count">검색 결과 %1$d건</string>
 
+    <string name="sent_history_title">보낸 내역</string>
+    <string name="sent_history_search_placeholder">이름으로 검색</string>
+    <string name="sent_history_empty">아직 보낸 기록이 없어요</string>
+    <string name="sent_history_search_empty">검색 결과가 없어요</string>
+
     <string name="person_detail_received_total_label">받은 금액 합계</string>
     <string name="person_detail_sent_total_label">보낸 금액 합계</string>
     <string name="person_detail_history_filter_title">내역 선택</string>
