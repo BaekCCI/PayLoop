@@ -85,20 +85,21 @@ fun PersonDetailScreen(
             onDeleteClick = onDeleteClick,
         )
         LazyColumn(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = PayLoopSpacing.screenMargin),
+            modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMax),
             contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
         ) {
             item {
-                PersonSummarySection(person = person)
+                PersonSummarySection(
+                    person = person,
+                    modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
+                )
             }
             item {
                 PersonHistoryFilterButton(
                     selectedFilter = selectedFilter,
                     onClick = { showFilterSheet = true },
+                    modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
                 )
             }
             item {
@@ -294,7 +295,10 @@ private fun PersonHistoryList(
         records.forEachIndexed { index, record ->
             PersonRecordRow(record = record, onClick = { onRecordClick(record) })
             if (index != records.lastIndex) {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
+                    color = MaterialTheme.colorScheme.outline,
+                )
             }
         }
     }
@@ -311,7 +315,7 @@ private fun PersonRecordRow(
             modifier
                 .fillMaxWidth()
                 .clickable(onClick = onClick)
-                .padding(vertical = PayLoopSpacing.cardPaddingMin),
+                .padding(horizontal = PayLoopSpacing.screenMargin, vertical = PayLoopSpacing.cardPaddingMin),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
