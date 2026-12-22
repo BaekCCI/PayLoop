@@ -1,6 +1,8 @@
 package com.hunnit.payloop.navigation
 
 import androidx.navigation3.runtime.NavKey
+import com.hunnit.payloop.presentation.common.persondetail.PersonDetailUiModel
+import com.hunnit.payloop.presentation.common.persondetail.RecordDetailUiModel
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -16,4 +18,26 @@ sealed interface PayLoopKey : NavKey {
 
     @Serializable
     data object Setting : PayLoopKey
+
+    @Serializable
+    data object AllSearch : PayLoopKey
+
+    @Serializable
+    data class PersonDetail(
+        val person: PersonDetailUiModel,
+    ) : PayLoopKey
+
+    @Serializable
+    data class PersonEdit(
+        val person: PersonDetailUiModel,
+    ) : PayLoopKey
+
+    @Serializable
+    data class RecordDetail(
+        val record: RecordDetailUiModel,
+        val showPersonSummary: Boolean = true,
+    ) : PayLoopKey
+
+    @Serializable
+    data object SentAddRecord : PayLoopKey
 }

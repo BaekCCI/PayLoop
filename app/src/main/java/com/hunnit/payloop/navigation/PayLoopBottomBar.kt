@@ -21,32 +21,32 @@ import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 
 private val TabIconSize = 24.dp
 
-private data class PayLoopTab(
-    val key: PayLoopKey,
+private data class PayLoopTabItem(
+    val tab: PayLoopTab,
     val labelRes: Int,
     val iconRes: Int,
 )
 
 private val tabs =
     listOf(
-        PayLoopTab(PayLoopKey.All, R.string.tab_all, R.drawable.ic_all),
-        PayLoopTab(PayLoopKey.ReceivedHistory, R.string.tab_received_history, R.drawable.ic_income),
-        PayLoopTab(PayLoopKey.SentHistory, R.string.tab_sent_history, R.drawable.ic_expense),
-        PayLoopTab(PayLoopKey.Setting, R.string.tab_setting, R.drawable.ic_setting),
+        PayLoopTabItem(PayLoopTab.ALL, R.string.tab_all, R.drawable.ic_all),
+        PayLoopTabItem(PayLoopTab.RECEIVED_HISTORY, R.string.tab_received_history, R.drawable.ic_income),
+        PayLoopTabItem(PayLoopTab.SENT_HISTORY, R.string.tab_sent_history, R.drawable.ic_expense),
+        PayLoopTabItem(PayLoopTab.SETTING, R.string.tab_setting, R.drawable.ic_setting),
     )
 
 @Composable
 fun PayLoopBottomBar(
-    currentKey: PayLoopKey,
-    onTabSelected: (PayLoopKey) -> Unit,
+    currentTab: PayLoopTab,
+    onTabSelected: (PayLoopTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavigationBar(
         modifier = modifier.clip(PayLoopExtraShapes.bottomSheetTop),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
-        tabs.forEach { tab ->
-            val selected = currentKey == tab.key
+        tabs.forEach { tabItem ->
+            val selected = currentTab == tabItem.tab
             val tabContentColor =
                 if (selected) {
                     MaterialTheme.colorScheme.primary
@@ -54,11 +54,11 @@ fun PayLoopBottomBar(
                     MaterialTheme.colorScheme.onSurfaceVariant
                 }
             NavigationBarItem(
-                selected = currentKey == tab.key,
-                onClick = { onTabSelected(tab.key) },
+                selected = selected,
+                onClick = { onTabSelected(tabItem.tab) },
                 icon = {
                     Icon(
-                        painter = painterResource(tab.iconRes),
+                        painter = painterResource(tabItem.iconRes),
                         contentDescription = null,
                         modifier = Modifier.size(TabIconSize),
                         tint = tabContentColor,
@@ -66,7 +66,7 @@ fun PayLoopBottomBar(
                 },
                 label = {
                     Text(
-                        text = stringResource(tab.labelRes),
+                        text = stringResource(tabItem.labelRes),
                         color = tabContentColor,
                     )
                 },
@@ -84,7 +84,7 @@ fun PayLoopBottomBar(
 private fun PayLoopBottomBarPreview() {
     PayLoopTheme {
         PayLoopBottomBar(
-            currentKey = PayLoopKey.All,
+            currentTab = PayLoopTab.ALL,
             onTabSelected = {},
         )
     }

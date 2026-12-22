@@ -27,15 +27,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.NavBackStack
 import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.component.PayLoopSegmentedControl
 import com.hunnit.payloop.core.designsystem.component.PayLoopTopAppBar
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 import com.hunnit.payloop.domain.model.RecordDirection
-import com.hunnit.payloop.presentation.all.search.AllSearchRoute
+import com.hunnit.payloop.navigation.PayLoopKey
 import com.hunnit.payloop.presentation.common.component.PayLoopRecordListItem
-import com.hunnit.payloop.presentation.common.persondetail.PersonDetailRoute
 
 private val FabMargin = 16.dp
 private val ListTopFadeHeight = 24.dp
@@ -44,26 +44,16 @@ private val ListTopFadeHeight = 24.dp
 private const val ALL_FILTER_AMOUNT_RANGE_MAX_PLACEHOLDER = 1_000_000L
 
 @Composable
-fun AllRoute() {
-    var showSearch by remember { mutableStateOf(false) }
-    var selectedPerson by remember { mutableStateOf<AllPersonUiModel?>(null) }
-
-    val person = selectedPerson
-    if (person != null) {
-        PersonDetailRoute(
-            person = person.toPersonDetailUiModel(),
-            onBackClick = { selectedPerson = null },
-        )
-    } else if (showSearch) {
-        AllSearchRoute(onBackClick = { showSearch = false })
-    } else {
-        AllScreen(
-            records = sampleAllRecords(),
-            people = sampleAllPeople(),
-            onSearchClick = { showSearch = true },
-            onPersonClick = { selectedPerson = it },
-        )
-    }
+fun AllRoute(backStack: NavBackStack<PayLoopKey>) {
+    AllScreen(
+        records = sampleAllRecords(),
+        people = sampleAllPeople(),
+        onSearchClick = { backStack.add(PayLoopKey.AllSearch) },
+        onPersonClick = { backStack.add(PayLoopKey.PersonDetail(it.toPersonDetailUiModel())) },
+        onRecordClick = {
+            backStack.add(PayLoopKey.RecordDetail(it.toRecordDetailUiModel(), showPersonSummary = false))
+        },
+    )
 }
 
 @Composable
@@ -72,6 +62,7 @@ fun AllScreen(
     people: List<AllPersonUiModel>,
     onSearchClick: () -> Unit,
     onPersonClick: (AllPersonUiModel) -> Unit,
+    onRecordClick: (AllRecordUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var selectedSegment by remember { mutableStateOf(AllSegment.ALL_RECORDS) }
@@ -112,6 +103,7 @@ fun AllScreen(
                         selectedSort = selectedSort,
                         onSortClick = { showSortSheet = true },
                         onFilterClick = { showFilterSheet = true },
+                        onRecordClick = onRecordClick,
                     )
                 } else {
                     AllPeopleList(
@@ -191,6 +183,7 @@ private fun AllRecordsList(
     selectedSort: AllSortOption,
     onSortClick: () -> Unit,
     onFilterClick: () -> Unit,
+    onRecordClick: (AllRecordUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -207,7 +200,7 @@ private fun AllRecordsList(
                 subtitle = record.subtitle,
                 amountText = record.amountText,
                 direction = record.direction,
-                onClick = {},
+                onClick = { onRecordClick(record) },
             )
         }
     }
@@ -269,6 +262,12 @@ private fun AllFilterChipRow(
 @Composable
 private fun AllScreenPreview() {
     PayLoopTheme {
-        AllScreen(records = sampleAllRecords(), people = sampleAllPeople(), onSearchClick = {}, onPersonClick = {})
+        AllScreen(
+            records = sampleAllRecords(),
+            people = sampleAllPeople(),
+            onSearchClick = {},
+            onPersonClick = {},
+            onRecordClick = {},
+        )
     }
 }

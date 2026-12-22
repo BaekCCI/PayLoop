@@ -48,27 +48,20 @@ private val SearchFieldIconSize = 16.dp
 private val FabMargin = 16.dp
 
 @Composable
-fun SentHistoryRoute() {
+fun SentHistoryRoute(
+    records: List<SentRecordUiModel>,
+    onAddClick: () -> Unit,
+    onRecordClick: (SentRecordUiModel) -> Unit,
+) {
     var query by remember { mutableStateOf("") }
-    var records by remember { mutableStateOf(sampleSentRecords()) }
-    var showAddRecord by remember { mutableStateOf(false) }
 
-    if (showAddRecord) {
-        SentAddRecordRoute(
-            onCloseClick = { showAddRecord = false },
-            onSaveClick = { newRecord ->
-                records = listOf(newRecord) + records
-                showAddRecord = false
-            },
-        )
-    } else {
-        SentHistoryScreen(
-            query = query,
-            onQueryChange = { query = it },
-            records = records,
-            onAddClick = { showAddRecord = true },
-        )
-    }
+    SentHistoryScreen(
+        query = query,
+        onQueryChange = { query = it },
+        records = records,
+        onAddClick = onAddClick,
+        onRecordClick = onRecordClick,
+    )
 }
 
 @Composable
@@ -77,6 +70,7 @@ fun SentHistoryScreen(
     onQueryChange: (String) -> Unit,
     records: List<SentRecordUiModel>,
     onAddClick: () -> Unit,
+    onRecordClick: (SentRecordUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val filteredRecords =
@@ -135,7 +129,7 @@ fun SentHistoryScreen(
                             subtitle = record.subtitle,
                             amountText = record.amountText,
                             direction = RecordDirection.SENT,
-                            onClick = {},
+                            onClick = { onRecordClick(record) },
                         )
                     }
                 }
@@ -224,7 +218,7 @@ private fun SentHistoryEmptyMessage(
     }
 }
 
-private fun sampleSentRecords() =
+internal fun sampleSentRecords() =
     listOf(
         SentRecordUiModel(id = "1", name = "정하율", subtitle = "결혼식 · 2026.12.14", amountText = "₩100,000"),
         SentRecordUiModel(id = "2", name = "윤서아", subtitle = "돌잔치 · 2026.11.30", amountText = "₩50,000"),
@@ -241,6 +235,7 @@ private fun SentHistoryScreenPreview() {
             onQueryChange = {},
             records = sampleSentRecords(),
             onAddClick = {},
+            onRecordClick = {},
         )
     }
 }
@@ -254,6 +249,7 @@ private fun SentHistoryScreenEmptyPreview() {
             onQueryChange = {},
             records = emptyList(),
             onAddClick = {},
+            onRecordClick = {},
         )
     }
 }
@@ -267,6 +263,7 @@ private fun SentHistoryScreenSearchEmptyPreview() {
             onQueryChange = {},
             records = sampleSentRecords(),
             onAddClick = {},
+            onRecordClick = {},
         )
     }
 }
