@@ -110,6 +110,7 @@ private fun SentAddRecordTopAppBar(
         modifier =
             modifier
                 .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .height(PayLoopSpacing.topAppBarHeight)
                 .padding(horizontal = PayLoopSpacing.screenMarginModal),

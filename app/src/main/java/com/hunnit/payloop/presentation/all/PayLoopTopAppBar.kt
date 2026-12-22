@@ -1,6 +1,7 @@
 package com.hunnit.payloop.presentation.all
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +35,7 @@ fun PayLoopTopAppBar(
         modifier =
             modifier
                 .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .height(PayLoopSpacing.topAppBarHeight)
                 .padding(horizontal = PayLoopSpacing.screenMargin),
