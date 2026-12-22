@@ -10,7 +10,6 @@ data class PersonDetailUiModel(
     val relationship: String,
     val receivedTotalText: String,
     val sentTotalText: String,
-    val recommendedAmountText: String,
     val records: List<AllRecordUiModel>,
 )
 
@@ -21,6 +20,5 @@ fun AllPersonUiModel.toPersonDetailUiModel(): PersonDetailUiModel =
         relationship = relationship,
         receivedTotalText = if (balanceColor == RecordDirection.RECEIVED) totalAmountText else "₩0",
         sentTotalText = if (balanceColor == RecordDirection.SENT) totalAmountText else "₩0",
-        recommendedAmountText = totalAmountText,
         records = samplePersonDetailRecords(),
     )

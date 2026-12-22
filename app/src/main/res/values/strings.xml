@@ -43,7 +43,6 @@
 
     <string name="person_detail_received_total_label">받은 금액 합계</string>
     <string name="person_detail_sent_total_label">보낸 금액 합계</string>
-    <string name="person_detail_recommended_label">받은 금액 합산 기준 추천</string>
     <string name="person_detail_history_filter_title">내역 선택</string>
     <string name="person_detail_menu_edit">수정</string>
     <string name="person_detail_menu_delete">삭제</string>
