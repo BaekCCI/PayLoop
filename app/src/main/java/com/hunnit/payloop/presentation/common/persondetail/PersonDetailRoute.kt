@@ -27,10 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
@@ -38,8 +36,6 @@ import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 import com.hunnit.payloop.domain.model.RecordDirection
 
-private val SummaryStatHorizontalPadding = 14.dp
-private val SummaryStatVerticalPadding = 12.dp
 private val RecordDirectionIconSize = 16.dp
 private val PersonNameRelationshipSpacing = 6.dp
 private val PersonEditIconButtonSize = 28.dp
@@ -226,7 +222,7 @@ private fun PersonSummarySection(
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing)) {
-            SummaryStatRow(
+            PersonSummaryStat(
                 label = stringResource(R.string.person_detail_received_total_label),
                 amountText = person.receivedTotalText,
                 iconRes = R.drawable.ic_arrow_down,
@@ -234,7 +230,7 @@ private fun PersonSummarySection(
                 contentColor = PayLoopTheme.extendedColors.income,
                 modifier = Modifier.weight(1f),
             )
-            SummaryStatRow(
+            PersonSummaryStat(
                 label = stringResource(R.string.person_detail_sent_total_label),
                 amountText = person.sentTotalText,
                 iconRes = R.drawable.ic_arrow_up,
@@ -243,47 +239,6 @@ private fun PersonSummarySection(
                 modifier = Modifier.weight(1f),
             )
         }
-    }
-}
-
-@Composable
-private fun SummaryStatRow(
-    label: String,
-    amountText: String,
-    iconRes: Int,
-    containerColor: Color,
-    contentColor: Color,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier =
-            modifier
-                .background(color = containerColor, shape = MaterialTheme.shapes.medium)
-                .padding(horizontal = SummaryStatHorizontalPadding, vertical = SummaryStatVerticalPadding),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Icon(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                modifier = Modifier.size(RecordDirectionIconSize),
-                tint = contentColor,
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
-                color = contentColor,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-        Text(
-            text = amountText,
-            style = MaterialTheme.typography.titleLarge,
-            color = contentColor,
-        )
     }
 }
 
@@ -360,49 +315,6 @@ private fun PersonRecordRow(
         }
     }
 }
-
-fun samplePersonDetailRecords() =
-    listOf(
-        PersonRecordUiModel(
-            id = "1",
-            name = "민준 결혼식",
-            subtitle = "2026.11.08",
-            amountText = "₩100,000",
-            direction = RecordDirection.RECEIVED,
-            memo = "축하 전달 완료, 식사 같이 함",
-        ),
-        PersonRecordUiModel(
-            id = "2",
-            name = "지훈 모친상",
-            subtitle = "2025.06.14",
-            amountText = "₩100,000",
-            direction = RecordDirection.SENT,
-        ),
-        PersonRecordUiModel(
-            id = "3",
-            name = "현우 돌잔치",
-            subtitle = "2026.08.02",
-            amountText = "₩50,000",
-            direction = RecordDirection.RECEIVED,
-        ),
-        PersonRecordUiModel(
-            id = "4",
-            name = "아버지 칠순잔치",
-            subtitle = "2026.09.20",
-            amountText = "₩200,000",
-            direction = RecordDirection.RECEIVED,
-        ),
-    )
-
-private fun samplePersonDetail() =
-    PersonDetailUiModel(
-        id = "1",
-        name = "박지훈",
-        relationship = "대학 동기",
-        receivedTotalText = "₩350,000",
-        sentTotalText = "₩100,000",
-        records = samplePersonDetailRecords(),
-    )
 
 @Preview(showBackground = true)
 @Composable
