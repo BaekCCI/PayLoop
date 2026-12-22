@@ -6,6 +6,7 @@ data class AllRecordUiModel(
     val subtitle: String,
     val amountText: String,
     val direction: RecordDirection,
+    val memo: String = "",
 )
 
 enum class RecordDirection {
