@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all.persondetail
+package com.hunnit.payloop.presentation.common.persondetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

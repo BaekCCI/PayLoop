@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all
+package com.hunnit.payloop.core.designsystem.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

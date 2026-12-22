@@ -1,7 +1,6 @@
-package com.hunnit.payloop.presentation.all.persondetail
+package com.hunnit.payloop.presentation.common.persondetail
 
-import com.hunnit.payloop.presentation.all.AllRecordUiModel
-import com.hunnit.payloop.presentation.all.RecordDirection
+import com.hunnit.payloop.domain.model.RecordDirection
 
 data class RecordDetailUiModel(
     val recordId: String,
@@ -17,7 +16,7 @@ data class RecordDetailUiModel(
     val personRecordCount: Int,
 )
 
-fun PersonDetailUiModel.toRecordDetailUiModel(record: AllRecordUiModel): RecordDetailUiModel =
+fun PersonDetailUiModel.toRecordDetailUiModel(record: PersonRecordUiModel): RecordDetailUiModel =
     RecordDetailUiModel(
         recordId = record.id,
         personName = name,

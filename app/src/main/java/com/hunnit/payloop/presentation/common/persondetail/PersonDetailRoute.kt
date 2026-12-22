@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all.persondetail
+package com.hunnit.payloop.presentation.common.persondetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,8 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
-import com.hunnit.payloop.presentation.all.AllRecordUiModel
-import com.hunnit.payloop.presentation.all.RecordDirection
+import com.hunnit.payloop.domain.model.RecordDirection
 
 private val SummaryStatHorizontalPadding = 14.dp
 private val SummaryStatVerticalPadding = 12.dp
@@ -51,7 +50,7 @@ fun PersonDetailRoute(
     onBackClick: () -> Unit,
 ) {
     var showEditScreen by remember { mutableStateOf(false) }
-    var selectedRecord by remember { mutableStateOf<AllRecordUiModel?>(null) }
+    var selectedRecord by remember { mutableStateOf<PersonRecordUiModel?>(null) }
     val recordDetail = selectedRecord
 
     if (showEditScreen) {
@@ -84,7 +83,7 @@ fun PersonDetailScreen(
     person: PersonDetailUiModel,
     onBackClick: () -> Unit,
     onEditClick: () -> Unit,
-    onRecordClick: (AllRecordUiModel) -> Unit,
+    onRecordClick: (PersonRecordUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var selectedFilter by remember { mutableStateOf(PersonHistoryFilter.ALL) }
@@ -290,8 +289,8 @@ private fun SummaryStatRow(
 
 @Composable
 private fun PersonHistoryList(
-    records: List<AllRecordUiModel>,
-    onRecordClick: (AllRecordUiModel) -> Unit,
+    records: List<PersonRecordUiModel>,
+    onRecordClick: (PersonRecordUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -309,7 +308,7 @@ private fun PersonHistoryList(
 
 @Composable
 private fun PersonRecordRow(
-    record: AllRecordUiModel,
+    record: PersonRecordUiModel,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -364,7 +363,7 @@ private fun PersonRecordRow(
 
 fun samplePersonDetailRecords() =
     listOf(
-        AllRecordUiModel(
+        PersonRecordUiModel(
             id = "1",
             name = "민준 결혼식",
             subtitle = "2026.11.08",
@@ -372,21 +371,21 @@ fun samplePersonDetailRecords() =
             direction = RecordDirection.RECEIVED,
             memo = "축하 전달 완료, 식사 같이 함",
         ),
-        AllRecordUiModel(
+        PersonRecordUiModel(
             id = "2",
             name = "지훈 모친상",
             subtitle = "2025.06.14",
             amountText = "₩100,000",
             direction = RecordDirection.SENT,
         ),
-        AllRecordUiModel(
+        PersonRecordUiModel(
             id = "3",
             name = "현우 돌잔치",
             subtitle = "2026.08.02",
             amountText = "₩50,000",
             direction = RecordDirection.RECEIVED,
         ),
-        AllRecordUiModel(
+        PersonRecordUiModel(
             id = "4",
             name = "아버지 칠순잔치",
             subtitle = "2026.09.20",

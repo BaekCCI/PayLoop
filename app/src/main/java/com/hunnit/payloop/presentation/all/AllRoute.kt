@@ -28,11 +28,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
+import com.hunnit.payloop.core.designsystem.component.PayLoopSegmentedControl
+import com.hunnit.payloop.core.designsystem.component.PayLoopTopAppBar
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
-import com.hunnit.payloop.presentation.all.persondetail.PersonDetailRoute
-import com.hunnit.payloop.presentation.all.persondetail.toPersonDetailUiModel
+import com.hunnit.payloop.domain.model.RecordDirection
 import com.hunnit.payloop.presentation.all.search.AllSearchRoute
+import com.hunnit.payloop.presentation.common.component.PayLoopRecordListItem
+import com.hunnit.payloop.presentation.common.persondetail.PersonDetailRoute
 
 private val FabMargin = 16.dp
 private val ListTopFadeHeight = 24.dp
@@ -199,7 +202,7 @@ private fun AllRecordsList(
             AllFilterChipRow(selectedSort = selectedSort, onSortClick = onSortClick, onFilterClick = onFilterClick)
         }
         items(records, key = { it.id }) { record ->
-            AllRecordListItem(
+            PayLoopRecordListItem(
                 name = record.name,
                 subtitle = record.subtitle,
                 amountText = record.amountText,

@@ -1,7 +1,7 @@
-package com.hunnit.payloop.presentation.all.persondetail
+package com.hunnit.payloop.presentation.common.persondetail
 
 import com.hunnit.payloop.R
-import com.hunnit.payloop.presentation.all.RecordDirection
+import com.hunnit.payloop.domain.model.RecordDirection
 
 enum class PersonHistoryFilter(
     val labelRes: Int,

@@ -21,6 +21,7 @@ import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+import com.hunnit.payloop.domain.model.RecordDirection
 
 @Composable
 fun AllPersonListItem(

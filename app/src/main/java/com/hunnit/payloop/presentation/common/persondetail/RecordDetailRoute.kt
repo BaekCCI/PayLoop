@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all.persondetail
+package com.hunnit.payloop.presentation.common.persondetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,7 +44,7 @@ import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
-import com.hunnit.payloop.presentation.all.RecordDirection
+import com.hunnit.payloop.domain.model.RecordDirection
 
 private val DirectionIconSize = 16.dp
 private val PersonNameRelationshipSpacing = 6.dp

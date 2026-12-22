@@ -37,8 +37,8 @@ import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
-import com.hunnit.payloop.presentation.all.AllRecordListItem
-import com.hunnit.payloop.presentation.all.RecordDirection
+import com.hunnit.payloop.domain.model.RecordDirection
+import com.hunnit.payloop.presentation.common.component.PayLoopRecordListItem
 
 private val HeaderPaddingTop = 8.dp
 private val HeaderPaddingBottom = 14.dp
@@ -130,7 +130,7 @@ fun SentHistoryScreen(
                     contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
                 ) {
                     items(filteredRecords, key = { it.id }) { record ->
-                        AllRecordListItem(
+                        PayLoopRecordListItem(
                             name = record.name,
                             subtitle = record.subtitle,
                             amountText = record.amountText,
