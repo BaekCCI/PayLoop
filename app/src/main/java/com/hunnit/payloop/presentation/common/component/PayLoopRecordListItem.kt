@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all
+package com.hunnit.payloop.presentation.common.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -21,11 +21,12 @@ import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+import com.hunnit.payloop.domain.model.RecordDirection
 
 private val DirectionIconSize = 16.dp
 
 @Composable
-fun AllRecordListItem(
+fun PayLoopRecordListItem(
     name: String,
     subtitle: String,
     amountText: String,
@@ -94,9 +95,9 @@ fun AllRecordListItem(
 
 @Preview(showBackground = true)
 @Composable
-private fun AllRecordListItemReceivedPreview() {
+private fun PayLoopRecordListItemReceivedPreview() {
     PayLoopTheme {
-        AllRecordListItem(
+        PayLoopRecordListItem(
             name = "박지훈",
             subtitle = "민준 결혼식 · 2026.11.08",
             amountText = "₩100,000",
@@ -108,9 +109,9 @@ private fun AllRecordListItemReceivedPreview() {
 
 @Preview(showBackground = true)
 @Composable
-private fun AllRecordListItemSentPreview() {
+private fun PayLoopRecordListItemSentPreview() {
     PayLoopTheme {
-        AllRecordListItem(
+        PayLoopRecordListItem(
             name = "정하율",
             subtitle = "결혼식 · 2026.12.14",
             amountText = "₩100,000",

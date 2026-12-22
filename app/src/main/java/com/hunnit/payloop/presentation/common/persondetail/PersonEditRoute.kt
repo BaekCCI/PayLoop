@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all.persondetail
+package com.hunnit.payloop.presentation.common.persondetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,17 +29,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.component.ActionButton
-import com.hunnit.payloop.core.designsystem.theme.PayLoopShapes
+import com.hunnit.payloop.core.designsystem.component.LabeledTextField
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 
-private val FieldLabelSpacing = 8.dp
 private val TopAppBarTrailingSpacerSize = 48.dp
 
 @Composable
@@ -85,13 +82,13 @@ fun PersonEditScreen(
                     .padding(top = PayLoopSpacing.cardPaddingMin),
             verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMax),
         ) {
-            PersonEditField(
+            LabeledTextField(
                 label = stringResource(R.string.person_edit_name_label),
                 value = name,
                 onValueChange = { name = it },
                 placeholder = stringResource(R.string.person_edit_name_placeholder),
             )
-            PersonEditField(
+            LabeledTextField(
                 label = stringResource(R.string.person_edit_relationship_label),
                 value = relationship,
                 onValueChange = { relationship = it },
@@ -153,57 +150,6 @@ private fun PersonEditTopAppBar(
             textAlign = TextAlign.Center,
         )
         Box(modifier = Modifier.size(TopAppBarTrailingSpacerSize))
-    }
-}
-
-@Composable
-private fun PersonEditField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    placeholder: String,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(FieldLabelSpacing),
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = FontWeight.Bold,
-        )
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        shape = PayLoopShapes.small,
-                    ).padding(
-                        horizontal = PayLoopSpacing.inputFieldPaddingHorizontal,
-                        vertical = PayLoopSpacing.inputFieldPaddingVertical,
-                    ),
-        ) {
-            if (value.isEmpty()) {
-                Text(
-                    text = placeholder,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = PayLoopTheme.extendedColors.placeholder,
-                )
-            }
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = Modifier.fillMaxWidth(),
-                textStyle =
-                    MaterialTheme.typography.bodyLarge.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                    ),
-                singleLine = true,
-            )
-        }
     }
 }
 
