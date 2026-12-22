@@ -6,6 +6,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSerializable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -13,8 +15,16 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.hunnit.payloop.presentation.all.AllRoute
+import com.hunnit.payloop.presentation.all.search.AllSearchRoute
+import com.hunnit.payloop.presentation.common.persondetail.PersonDetailRoute
+import com.hunnit.payloop.presentation.common.persondetail.PersonEditRoute
+import com.hunnit.payloop.presentation.common.persondetail.RecordDetailRoute
+import com.hunnit.payloop.presentation.common.persondetail.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.received.ReceivedHistoryRoute
+import com.hunnit.payloop.presentation.sent.SentAddRecordRoute
 import com.hunnit.payloop.presentation.sent.SentHistoryRoute
+import com.hunnit.payloop.presentation.sent.sampleSentRecords
+import com.hunnit.payloop.presentation.sent.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.setting.SettingRoute
 import kotlinx.serialization.serializer
 
@@ -26,7 +36,8 @@ private fun rememberPayLoopBackStack(vararg elements: PayLoopKey): NavBackStack<
 
 @Composable
 fun PayLoopApp() {
-    var currentTab by rememberSerializable { mutableStateOf<PayLoopKey>(PayLoopKey.All) }
+    var currentTab by rememberSaveable { mutableStateOf(PayLoopTab.ALL) }
+    var sentRecords by remember { mutableStateOf(sampleSentRecords()) }
 
     val allBackStack = rememberPayLoopBackStack(PayLoopKey.All)
     val receivedBackStack = rememberPayLoopBackStack(PayLoopKey.ReceivedHistory)
@@ -35,16 +46,16 @@ fun PayLoopApp() {
 
     val currentBackStack =
         when (currentTab) {
-            PayLoopKey.All -> allBackStack
-            PayLoopKey.ReceivedHistory -> receivedBackStack
-            PayLoopKey.SentHistory -> sentBackStack
-            PayLoopKey.Setting -> settingBackStack
+            PayLoopTab.ALL -> allBackStack
+            PayLoopTab.RECEIVED_HISTORY -> receivedBackStack
+            PayLoopTab.SENT_HISTORY -> sentBackStack
+            PayLoopTab.SETTING -> settingBackStack
         }
 
     Scaffold(
         bottomBar = {
             PayLoopBottomBar(
-                currentKey = currentTab,
+                currentTab = currentTab,
                 onTabSelected = { currentTab = it },
             )
         },
@@ -56,10 +67,64 @@ fun PayLoopApp() {
             onBack = { currentBackStack.removeLastOrNull() },
             entryProvider =
                 entryProvider {
-                    entry<PayLoopKey.All> { AllRoute() }
+                    entry<PayLoopKey.All> { AllRoute(backStack = currentBackStack) }
                     entry<PayLoopKey.ReceivedHistory> { ReceivedHistoryRoute() }
-                    entry<PayLoopKey.SentHistory> { SentHistoryRoute() }
+                    entry<PayLoopKey.SentHistory> {
+                        SentHistoryRoute(
+                            records = sentRecords,
+                            onAddClick = { currentBackStack.add(PayLoopKey.SentAddRecord) },
+                            onRecordClick = {
+                                currentBackStack.add(
+                                    PayLoopKey.RecordDetail(it.toRecordDetailUiModel(), showPersonSummary = false),
+                                )
+                            },
+                        )
+                    }
                     entry<PayLoopKey.Setting> { SettingRoute() }
+                    entry<PayLoopKey.AllSearch> {
+                        AllSearchRoute(onBackClick = { currentBackStack.removeLastOrNull() })
+                    }
+                    entry<PayLoopKey.PersonDetail> { key ->
+                        PersonDetailRoute(
+                            person = key.person,
+                            onBackClick = { currentBackStack.removeLastOrNull() },
+                            onEditClick = { currentBackStack.add(PayLoopKey.PersonEdit(key.person)) },
+                            onRecordClick = { record ->
+                                currentBackStack.add(
+                                    PayLoopKey.RecordDetail(
+                                        record = key.person.toRecordDetailUiModel(record),
+                                        showPersonSummary = false,
+                                    ),
+                                )
+                            },
+                        )
+                    }
+                    entry<PayLoopKey.PersonEdit> { key ->
+                        PersonEditRoute(
+                            person = key.person,
+                            onCloseClick = { currentBackStack.removeLastOrNull() },
+                            onSaveClick = { currentBackStack.removeLastOrNull() },
+                            onDeleteClick = {},
+                        )
+                    }
+                    entry<PayLoopKey.RecordDetail> { key ->
+                        RecordDetailRoute(
+                            record = key.record,
+                            onBackClick = { currentBackStack.removeLastOrNull() },
+                            onEditClick = {},
+                            onDeleteClick = { currentBackStack.removeLastOrNull() },
+                            showPersonSummary = key.showPersonSummary,
+                        )
+                    }
+                    entry<PayLoopKey.SentAddRecord> {
+                        SentAddRecordRoute(
+                            onCloseClick = { currentBackStack.removeLastOrNull() },
+                            onSaveClick = { newRecord ->
+                                sentRecords = listOf(newRecord) + sentRecords
+                                currentBackStack.removeLastOrNull()
+                            },
+                        )
+                    }
                 },
         )
     }

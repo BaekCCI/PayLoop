@@ -1,7 +1,9 @@
 package com.hunnit.payloop.presentation.common.persondetail
 
 import com.hunnit.payloop.domain.model.RecordDirection
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class RecordDetailUiModel(
     val recordId: String,
     val personName: String,

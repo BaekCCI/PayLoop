@@ -44,34 +44,15 @@ private val PersonEditIconButtonSize = 28.dp
 fun PersonDetailRoute(
     person: PersonDetailUiModel,
     onBackClick: () -> Unit,
+    onEditClick: () -> Unit,
+    onRecordClick: (PersonRecordUiModel) -> Unit,
 ) {
-    var showEditScreen by remember { mutableStateOf(false) }
-    var selectedRecord by remember { mutableStateOf<PersonRecordUiModel?>(null) }
-    val recordDetail = selectedRecord
-
-    if (showEditScreen) {
-        PersonEditRoute(
-            person = person,
-            onCloseClick = { showEditScreen = false },
-            onSaveClick = { showEditScreen = false },
-            onDeleteClick = {},
-        )
-    } else if (recordDetail != null) {
-        RecordDetailRoute(
-            record = person.toRecordDetailUiModel(recordDetail),
-            onBackClick = { selectedRecord = null },
-            onEditClick = {},
-            onDeleteClick = { selectedRecord = null },
-            showPersonSummary = false,
-        )
-    } else {
-        PersonDetailScreen(
-            person = person,
-            onBackClick = onBackClick,
-            onEditClick = { showEditScreen = true },
-            onRecordClick = { selectedRecord = it },
-        )
-    }
+    PersonDetailScreen(
+        person = person,
+        onBackClick = onBackClick,
+        onEditClick = onEditClick,
+        onRecordClick = onRecordClick,
+    )
 }
 
 @Composable
