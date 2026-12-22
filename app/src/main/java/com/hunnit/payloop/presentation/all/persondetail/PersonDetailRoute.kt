@@ -51,6 +51,8 @@ fun PersonDetailRoute(
     onBackClick: () -> Unit,
 ) {
     var showEditScreen by remember { mutableStateOf(false) }
+    var selectedRecord by remember { mutableStateOf<AllRecordUiModel?>(null) }
+    val recordDetail = selectedRecord
 
     if (showEditScreen) {
         PersonEditRoute(
@@ -59,12 +61,20 @@ fun PersonDetailRoute(
             onSaveClick = { showEditScreen = false },
             onDeleteClick = {},
         )
+    } else if (recordDetail != null) {
+        RecordDetailRoute(
+            record = person.toRecordDetailUiModel(recordDetail),
+            onBackClick = { selectedRecord = null },
+            onEditClick = {},
+            onDeleteClick = { selectedRecord = null },
+            showPersonSummary = false,
+        )
     } else {
         PersonDetailScreen(
             person = person,
             onBackClick = onBackClick,
             onEditClick = { showEditScreen = true },
-            onRecordClick = {},
+            onRecordClick = { selectedRecord = it },
         )
     }
 }
@@ -159,6 +169,7 @@ private fun PersonDetailTopAppBar(
         modifier =
             modifier
                 .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .height(PayLoopSpacing.topAppBarHeight)
                 .padding(horizontal = PayLoopSpacing.screenMarginModal),
@@ -359,6 +370,7 @@ fun samplePersonDetailRecords() =
             subtitle = "2026.11.08",
             amountText = "₩100,000",
             direction = RecordDirection.RECEIVED,
+            memo = "축하 전달 완료, 식사 같이 함",
         ),
         AllRecordUiModel(
             id = "2",
