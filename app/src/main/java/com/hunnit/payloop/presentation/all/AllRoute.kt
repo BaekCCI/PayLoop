@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+import com.hunnit.payloop.presentation.all.persondetail.PersonDetailRoute
+import com.hunnit.payloop.presentation.all.persondetail.toPersonDetailUiModel
 import com.hunnit.payloop.presentation.all.search.AllSearchRoute
 
 private val FabMargin = 16.dp
@@ -41,13 +43,22 @@ private const val ALL_FILTER_AMOUNT_RANGE_MAX_PLACEHOLDER = 1_000_000L
 @Composable
 fun AllRoute() {
     var showSearch by remember { mutableStateOf(false) }
-    if (showSearch) {
+    var selectedPerson by remember { mutableStateOf<AllPersonUiModel?>(null) }
+
+    val person = selectedPerson
+    if (person != null) {
+        PersonDetailRoute(
+            person = person.toPersonDetailUiModel(),
+            onBackClick = { selectedPerson = null },
+        )
+    } else if (showSearch) {
         AllSearchRoute(onBackClick = { showSearch = false })
     } else {
         AllScreen(
             records = sampleAllRecords(),
             people = sampleAllPeople(),
             onSearchClick = { showSearch = true },
+            onPersonClick = { selectedPerson = it },
         )
     }
 }
@@ -57,6 +68,7 @@ fun AllScreen(
     records: List<AllRecordUiModel>,
     people: List<AllPersonUiModel>,
     onSearchClick: () -> Unit,
+    onPersonClick: (AllPersonUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var selectedSegment by remember { mutableStateOf(AllSegment.ALL_RECORDS) }
@@ -104,6 +116,7 @@ fun AllScreen(
                         selectedSort = selectedSort,
                         onSortClick = { showSortSheet = true },
                         onFilterClick = { showFilterSheet = true },
+                        onPersonClick = onPersonClick,
                     )
                 }
                 Box(
@@ -203,6 +216,7 @@ private fun AllPeopleList(
     selectedSort: AllSortOption,
     onSortClick: () -> Unit,
     onFilterClick: () -> Unit,
+    onPersonClick: (AllPersonUiModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -220,7 +234,7 @@ private fun AllPeopleList(
                 totalAmountText = person.totalAmountText,
                 balanceColor = person.balanceColor,
                 duplicateCount = person.duplicateCount,
-                onClick = {},
+                onClick = { onPersonClick(person) },
             )
         }
     }
@@ -366,6 +380,6 @@ private fun sampleAllPeople() =
 @Composable
 private fun AllScreenPreview() {
     PayLoopTheme {
-        AllScreen(records = sampleAllRecords(), people = sampleAllPeople(), onSearchClick = {})
+        AllScreen(records = sampleAllRecords(), people = sampleAllPeople(), onSearchClick = {}, onPersonClick = {})
     }
 }
