@@ -1,6 +1,5 @@
 package com.hunnit.payloop.presentation.received
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -35,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -62,12 +59,14 @@ fun ReceivedEventDetailRoute(
     onBackClick: () -> Unit,
     onAddRecordClick: () -> Unit,
     onRecordClick: (ReceivedEventRecordUiModel) -> Unit,
+    onSearchClick: () -> Unit,
 ) {
     ReceivedEventDetailScreen(
         event = event,
         onBackClick = onBackClick,
         onAddRecordClick = onAddRecordClick,
         onRecordClick = onRecordClick,
+        onSearchClick = onSearchClick,
     )
 }
 
@@ -77,21 +76,14 @@ fun ReceivedEventDetailScreen(
     onBackClick: () -> Unit,
     onAddRecordClick: () -> Unit,
     onRecordClick: (ReceivedEventRecordUiModel) -> Unit,
+    onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var query by remember { mutableStateOf("") }
-    var isSearchVisible by remember { mutableStateOf(false) }
     var sortOption by remember { mutableStateOf(ReceivedGuestSortOption.DEFAULT) }
     var showSortSheet by remember { mutableStateOf(false) }
-    val filteredRecords =
-        remember(query, event.records, sortOption) {
-            val matched =
-                if (query.isBlank()) {
-                    event.records
-                } else {
-                    event.records.filter { it.name.contains(query, ignoreCase = true) }
-                }
-            matched.sortedByGuestOption(sortOption)
+    val sortedRecords =
+        remember(event.records, sortOption) {
+            event.records.sortedByGuestOption(sortOption)
         }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -118,60 +110,43 @@ fun ReceivedEventDetailScreen(
                         dateText = event.dateText,
                         totalAmount = event.totalAmount,
                         guestCount = event.guestCount,
-                        averageAmount = event.averageAmount,
                         modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
                     )
                 }
                 item {
-                    Column(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = PayLoopSpacing.screenMargin),
-                        verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.received_event_detail_guest_list_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
+                    Column(verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing)) {
                         ReceivedEventGuestListToolbar(
                             sortOption = sortOption,
                             onSortClick = { showSortSheet = true },
-                            onSearchClick = { isSearchVisible = !isSearchVisible },
+                            onSearchClick = onSearchClick,
+                            modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
                         )
-                        if (isSearchVisible) {
-                            ReceivedEventSearchField(query = query, onQueryChange = { query = it })
-                        }
-                    }
-                }
-                item {
-                    if (filteredRecords.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.received_event_detail_guest_list_empty),
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = PayLoopSpacing.screenMargin)
-                                    .padding(top = PayLoopSpacing.sectionSpacingMin),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                        )
-                    } else {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-                        ) {
-                            filteredRecords.forEach { record ->
-                                PayLoopRecordListItem(
-                                    name = record.name,
-                                    subtitle = record.relationship,
-                                    amountText = "₩%,d".format(record.amount),
-                                    direction = RecordDirection.RECEIVED,
-                                    onClick = { onRecordClick(record) },
-                                    modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
-                                )
+                        if (sortedRecords.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.received_event_detail_guest_list_empty),
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = PayLoopSpacing.screenMargin),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                            )
+                        } else {
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
+                            ) {
+                                sortedRecords.forEach { record ->
+                                    PayLoopRecordListItem(
+                                        name = record.name,
+                                        subtitle = record.relationship,
+                                        amountText = "₩%,d".format(record.amount),
+                                        direction = RecordDirection.RECEIVED,
+                                        onClick = { onRecordClick(record) },
+                                        modifier = Modifier.padding(horizontal = PayLoopSpacing.screenMargin),
+                                    )
+                                }
                             }
                         }
                     }
@@ -246,7 +221,6 @@ private fun ReceivedEventSummaryCard(
     dateText: String,
     totalAmount: Long,
     guestCount: Int,
-    averageAmount: Long,
     modifier: Modifier = Modifier,
 ) {
     val mutedColor = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.7f)
@@ -260,46 +234,45 @@ private fun ReceivedEventSummaryCard(
         verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 2.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.Top,
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.inverseOnSurface,
-                )
-                Text(
-                    text = dateText,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = mutedColor,
-                )
-            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.inverseOnSurface,
+            )
             ReceivedEventSummaryCategoryChip(label = categoryLabel)
         }
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column {
             Text(
                 text = stringResource(R.string.received_event_detail_total_label),
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 color = mutedColor,
             )
             Text(
-                text = "₩%,d".format(totalAmount),
+                text = "%,d원".format(totalAmount),
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.inverseOnSurface,
             )
         }
         HorizontalDivider(color = mutedColor.copy(alpha = 0.2f))
-        Row(horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMax)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMax),
+            verticalAlignment = Alignment.Bottom,
+        ) {
             ReceivedEventStat(
-                label = stringResource(R.string.received_event_detail_guest_count_label),
-                value = stringResource(R.string.received_event_detail_guest_count_format, guestCount),
+                label = stringResource(R.string.received_event_detail_date_label),
+                value = dateText,
                 mutedColor = mutedColor,
             )
             ReceivedEventStat(
-                label = stringResource(R.string.received_event_detail_average_label),
-                value = "₩%,d".format(averageAmount),
+                label = stringResource(R.string.received_event_detail_guest_count_label),
+                value = stringResource(R.string.received_event_detail_guest_count_format, guestCount),
                 mutedColor = mutedColor,
             )
         }
@@ -336,11 +309,19 @@ private fun ReceivedEventStat(
     mutedColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = label, style = MaterialTheme.typography.labelSmall, color = mutedColor)
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = mutedColor,
+        )
         Text(
             text = value,
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.inverseOnSurface,
         )
     }
@@ -369,7 +350,7 @@ private fun ReceivedEventGuestListToolbar(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Icon(
-                painter = painterResource(R.drawable.ic_arrow_down),
+                painter = painterResource(R.drawable.ic_chevron_down),
                 contentDescription = null,
                 modifier = Modifier.size(SearchFieldIconSize),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -385,56 +366,6 @@ private fun ReceivedEventGuestListToolbar(
     }
 }
 
-@Composable
-private fun ReceivedEventSearchField(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = PayLoopExtraShapes.pill,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.outline),
-    ) {
-        Row(
-            modifier =
-                Modifier.padding(
-                    horizontal = PayLoopSpacing.inputFieldPaddingHorizontal,
-                    vertical = PayLoopSpacing.inputFieldPaddingVertical,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_search),
-                contentDescription = null,
-                modifier = Modifier.size(SearchFieldIconSize),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Box(modifier = Modifier.weight(1f)) {
-                if (query.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.received_event_detail_search_placeholder),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                BasicTextField(
-                    value = query,
-                    onValueChange = onQueryChange,
-                    textStyle =
-                        TextStyle(
-                            fontSize = MaterialTheme.typography.bodyLarge.fontSize,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        ),
-                    singleLine = true,
-                )
-            }
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 private fun ReceivedEventDetailScreenPreview() {
@@ -444,6 +375,7 @@ private fun ReceivedEventDetailScreenPreview() {
             onBackClick = {},
             onAddRecordClick = {},
             onRecordClick = {},
+            onSearchClick = {},
         )
     }
 }
@@ -457,6 +389,7 @@ private fun ReceivedEventDetailScreenEmptyPreview() {
             onBackClick = {},
             onAddRecordClick = {},
             onRecordClick = {},
+            onSearchClick = {},
         )
     }
 }

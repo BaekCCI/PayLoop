@@ -20,6 +20,3 @@ val ReceivedEventUiModel.totalAmount: Long
 
 val ReceivedEventUiModel.guestCount: Int
     get() = records.size
-
-val ReceivedEventUiModel.averageAmount: Long
-    get() = if (guestCount > 0) totalAmount / guestCount else 0L

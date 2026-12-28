@@ -53,4 +53,9 @@ sealed interface PayLoopKey : NavKey {
     data class ReceivedRecordAdd(
         val eventId: String,
     ) : PayLoopKey
+
+    @Serializable
+    data class ReceivedGuestSearch(
+        val eventId: String,
+    ) : PayLoopKey
 }

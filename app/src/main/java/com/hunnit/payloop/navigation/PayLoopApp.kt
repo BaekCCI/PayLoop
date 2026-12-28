@@ -22,6 +22,7 @@ import com.hunnit.payloop.presentation.common.persondetail.RecordDetailRoute
 import com.hunnit.payloop.presentation.common.persondetail.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.received.ReceivedEventCreateRoute
 import com.hunnit.payloop.presentation.received.ReceivedEventDetailRoute
+import com.hunnit.payloop.presentation.received.ReceivedGuestSearchRoute
 import com.hunnit.payloop.presentation.received.ReceivedHistoryRoute
 import com.hunnit.payloop.presentation.received.ReceivedRecordAddRoute
 import com.hunnit.payloop.presentation.received.sampleReceivedEvents
@@ -157,6 +158,24 @@ fun PayLoopApp() {
                                 event = event,
                                 onBackClick = { currentBackStack.removeLastOrNull() },
                                 onAddRecordClick = { currentBackStack.add(PayLoopKey.ReceivedRecordAdd(event.id)) },
+                                onRecordClick = { record ->
+                                    currentBackStack.add(
+                                        PayLoopKey.RecordDetail(
+                                            record = record.toRecordDetailUiModel(event),
+                                            showPersonSummary = false,
+                                        ),
+                                    )
+                                },
+                                onSearchClick = { currentBackStack.add(PayLoopKey.ReceivedGuestSearch(event.id)) },
+                            )
+                        }
+                    }
+                    entry<PayLoopKey.ReceivedGuestSearch> { key ->
+                        val event = receivedEvents.firstOrNull { it.id == key.eventId }
+                        if (event != null) {
+                            ReceivedGuestSearchRoute(
+                                records = event.records,
+                                onBackClick = { currentBackStack.removeLastOrNull() },
                                 onRecordClick = { record ->
                                     currentBackStack.add(
                                         PayLoopKey.RecordDetail(
