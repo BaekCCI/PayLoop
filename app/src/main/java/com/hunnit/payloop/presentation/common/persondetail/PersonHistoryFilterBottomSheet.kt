@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -53,7 +52,6 @@ fun PersonHistoryFilterBottomSheet(
         PersonHistoryFilterSheetContent(
             selectedFilter = selectedFilter,
             onSelect = onSelect,
-            onCloseClick = onDismissRequest,
         )
     }
 }
@@ -62,7 +60,6 @@ fun PersonHistoryFilterBottomSheet(
 private fun PersonHistoryFilterSheetContent(
     selectedFilter: PersonHistoryFilter,
     onSelect: (PersonHistoryFilter) -> Unit,
-    onCloseClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -74,32 +71,20 @@ private fun PersonHistoryFilterSheetContent(
                     bottom = PayLoopSheetSpacing.contentPaddingBottom,
                 ),
     ) {
-        Row(
+        Text(
+            text = stringResource(R.string.person_detail_history_filter_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier =
                 Modifier
-                    .fillMaxWidth()
                     .padding(horizontal = PayLoopSpacing.screenMargin)
                     .padding(
                         start = PayLoopSheetSpacing.titlePaddingHorizontal,
+                        end = PayLoopSheetSpacing.titlePaddingHorizontal,
                         top = PayLoopSheetSpacing.titlePaddingTop,
                         bottom = PayLoopSheetSpacing.titlePaddingBottom,
                     ),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.person_detail_history_filter_title),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            IconButton(onClick = onCloseClick) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_close),
-                    contentDescription = stringResource(R.string.cd_close),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+        )
         PersonHistoryFilter.entries.forEach { filter ->
             PersonHistoryFilterRow(
                 label = stringResource(filter.labelRes),
@@ -154,7 +139,6 @@ private fun PersonHistoryFilterSheetContentPreview() {
             PersonHistoryFilterSheetContent(
                 selectedFilter = PersonHistoryFilter.ALL,
                 onSelect = {},
-                onCloseClick = {},
             )
         }
     }

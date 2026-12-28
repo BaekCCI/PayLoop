@@ -126,7 +126,11 @@ private fun ReceivedEventCard(
         border = BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.outline),
     ) {
         Column(
-            modifier = Modifier.padding(PayLoopSpacing.cardPaddingMin),
+            modifier =
+                Modifier.padding(
+                    horizontal = PayLoopSpacing.cardPaddingMax,
+                    vertical = PayLoopSpacing.cardPaddingMin,
+                ),
             verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.itemSpacing),
         ) {
             ReceivedEventCategoryTag(label = event.categoryLabel)

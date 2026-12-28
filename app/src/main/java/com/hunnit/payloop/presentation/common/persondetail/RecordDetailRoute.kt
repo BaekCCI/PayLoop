@@ -7,14 +7,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
@@ -35,10 +32,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
+import com.hunnit.payloop.core.designsystem.component.PayLoopBackTopAppBar
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
@@ -137,82 +134,64 @@ private fun RecordDetailTopAppBar(
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .height(PayLoopSpacing.topAppBarHeight)
-                .padding(horizontal = PayLoopSpacing.screenMarginModal),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = onBackClick) {
-            Icon(
-                painter = painterResource(R.drawable.ic_arrow_back),
-                contentDescription = stringResource(R.string.cd_back),
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
-        }
-        Text(
-            text =
-                stringResource(
-                    if (direction == RecordDirection.RECEIVED) {
-                        R.string.record_detail_title_received
-                    } else {
-                        R.string.record_detail_title_sent
-                    },
-                ),
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Box {
-            IconButton(onClick = { showMenu = true }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_more_vert),
-                    contentDescription = stringResource(R.string.cd_more),
-                    tint = MaterialTheme.colorScheme.onSurface,
-                )
+    PayLoopBackTopAppBar(
+        onBackClick = onBackClick,
+        modifier = modifier,
+        title =
+            stringResource(
+                if (direction == RecordDirection.RECEIVED) {
+                    R.string.record_detail_title_received
+                } else {
+                    R.string.record_detail_title_sent
+                },
+            ),
+        trailingContent = {
+            Box {
+                IconButton(onClick = { showMenu = true }) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_more_vert),
+                        contentDescription = stringResource(R.string.cd_more),
+                        tint = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.record_detail_edit)) },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_edit),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        },
+                        onClick = {
+                            showMenu = false
+                            onEditClick()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = stringResource(R.string.record_detail_delete),
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_delete),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error,
+                            )
+                        },
+                        onClick = {
+                            showMenu = false
+                            onDeleteClick()
+                        },
+                    )
+                }
             }
-            DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.record_detail_edit)) },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_edit),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    },
-                    onClick = {
-                        showMenu = false
-                        onEditClick()
-                    },
-                )
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = stringResource(R.string.record_detail_delete),
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_delete),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                        )
-                    },
-                    onClick = {
-                        showMenu = false
-                        onDeleteClick()
-                    },
-                )
-            }
-        }
-    }
+        },
+    )
 }
 
 @Composable

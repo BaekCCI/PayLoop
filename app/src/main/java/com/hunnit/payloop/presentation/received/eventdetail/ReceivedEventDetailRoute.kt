@@ -7,14 +7,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -37,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
+import com.hunnit.payloop.core.designsystem.component.PayLoopBackTopAppBar
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
@@ -98,7 +95,12 @@ fun ReceivedEventDetailScreen(
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background),
         ) {
-            ReceivedEventDetailTopAppBar(title = event.title, onBackClick = onBackClick)
+            PayLoopBackTopAppBar(
+                onBackClick = onBackClick,
+                title = event.title,
+                backgroundColor = MaterialTheme.colorScheme.background,
+                trailingContent = { Box(modifier = Modifier.size(TopAppBarTrailingSpacerSize)) },
+            )
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
@@ -182,40 +184,6 @@ fun ReceivedEventDetailScreen(
             },
             onDismissRequest = { showSortSheet = false },
         )
-    }
-}
-
-@Composable
-private fun ReceivedEventDetailTopAppBar(
-    title: String,
-    onBackClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .height(PayLoopSpacing.topAppBarHeight)
-                .padding(horizontal = PayLoopSpacing.screenMarginModal),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = onBackClick) {
-            Icon(
-                painter = painterResource(R.drawable.ic_arrow_back),
-                contentDescription = stringResource(R.string.cd_back),
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
-        }
-        Text(
-            text = title,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-        Box(modifier = Modifier.size(TopAppBarTrailingSpacerSize))
     }
 }
 
