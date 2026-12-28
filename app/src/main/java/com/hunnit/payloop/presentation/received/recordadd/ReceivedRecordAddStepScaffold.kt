@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.recordadd
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

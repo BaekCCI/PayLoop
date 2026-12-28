@@ -20,12 +20,12 @@ import com.hunnit.payloop.presentation.common.persondetail.PersonDetailRoute
 import com.hunnit.payloop.presentation.common.persondetail.PersonEditRoute
 import com.hunnit.payloop.presentation.common.persondetail.RecordDetailRoute
 import com.hunnit.payloop.presentation.common.persondetail.toRecordDetailUiModel
-import com.hunnit.payloop.presentation.received.ReceivedEventCreateRoute
-import com.hunnit.payloop.presentation.received.ReceivedEventDetailRoute
-import com.hunnit.payloop.presentation.received.ReceivedGuestSearchRoute
 import com.hunnit.payloop.presentation.received.ReceivedHistoryRoute
-import com.hunnit.payloop.presentation.received.ReceivedRecordAddRoute
+import com.hunnit.payloop.presentation.received.eventcreate.ReceivedEventCreateRoute
+import com.hunnit.payloop.presentation.received.eventdetail.ReceivedEventDetailRoute
+import com.hunnit.payloop.presentation.received.recordadd.ReceivedRecordAddRoute
 import com.hunnit.payloop.presentation.received.sampleReceivedEvents
+import com.hunnit.payloop.presentation.received.search.ReceivedGuestSearchRoute
 import com.hunnit.payloop.presentation.received.toListItemUiModel
 import com.hunnit.payloop.presentation.received.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.sent.SentAddRecordRoute

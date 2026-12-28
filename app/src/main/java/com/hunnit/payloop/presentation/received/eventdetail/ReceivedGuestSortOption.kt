@@ -1,6 +1,7 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.eventdetail
 
 import com.hunnit.payloop.R
+import com.hunnit.payloop.presentation.received.ReceivedEventRecordUiModel
 
 enum class ReceivedGuestSortOption(
     val labelRes: Int,

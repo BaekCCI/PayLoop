@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.recordadd
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.hunnit.payloop.presentation.received.ReceivedEventRecordUiModel
 
 private enum class ReceivedRecordAddStep(
     val stepNumber: Int,

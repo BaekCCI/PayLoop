@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.search
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -41,6 +41,8 @@ import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 import com.hunnit.payloop.domain.model.RecordDirection
 import com.hunnit.payloop.presentation.common.component.PayLoopRecordListItem
+import com.hunnit.payloop.presentation.received.ReceivedEventRecordUiModel
+import com.hunnit.payloop.presentation.received.sampleReceivedEvents
 
 private val SearchFieldIconSize = 16.dp
 private val SearchFieldPaddingHorizontal = 16.dp

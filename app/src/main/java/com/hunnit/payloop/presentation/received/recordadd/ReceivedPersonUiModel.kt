@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.recordadd
 
 data class ReceivedPersonUiModel(
     val id: String,

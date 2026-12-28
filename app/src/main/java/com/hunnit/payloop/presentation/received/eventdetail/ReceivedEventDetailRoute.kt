@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.eventdetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,6 +43,11 @@ import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
 import com.hunnit.payloop.domain.model.RecordDirection
 import com.hunnit.payloop.presentation.common.component.PayLoopRecordListItem
+import com.hunnit.payloop.presentation.received.ReceivedEventRecordUiModel
+import com.hunnit.payloop.presentation.received.ReceivedEventUiModel
+import com.hunnit.payloop.presentation.received.guestCount
+import com.hunnit.payloop.presentation.received.sampleReceivedEvents
+import com.hunnit.payloop.presentation.received.totalAmount
 
 private val TopAppBarTrailingSpacerSize = 48.dp
 private val SearchFieldIconSize = 16.dp

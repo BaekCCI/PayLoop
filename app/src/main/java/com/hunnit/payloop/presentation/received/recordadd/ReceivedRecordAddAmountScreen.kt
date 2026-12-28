@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.recordadd
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +25,8 @@ import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+import com.hunnit.payloop.presentation.received.toReceivedFormattedAmountInput
+import com.hunnit.payloop.presentation.received.toReceivedKoreanAmountText
 
 @Composable
 internal fun ReceivedRecordAddAmountScreen(

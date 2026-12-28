@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.received
+package com.hunnit.payloop.presentation.received.eventdetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
