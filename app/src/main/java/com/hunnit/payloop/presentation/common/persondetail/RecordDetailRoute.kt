@@ -98,7 +98,10 @@ fun RecordDetailScreen(
                         .fillMaxWidth()
                         .background(MaterialTheme.colorScheme.surfaceContainerLow)
                         .padding(horizontal = PayLoopSpacing.screenMargin)
-                        .padding(bottom = PayLoopSpacing.sectionSpacingMax),
+                        .padding(
+                            top = PayLoopSpacing.sectionSpacingMax,
+                            bottom = PayLoopSpacing.sectionSpacingMax,
+                        ),
                 verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMax),
             ) {
                 RecordDetailPersonHeader(

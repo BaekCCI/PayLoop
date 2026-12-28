@@ -74,7 +74,11 @@ fun PersonDetailScreen(
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMax),
-            contentPadding = PaddingValues(bottom = PayLoopSpacing.sectionSpacingMax),
+            contentPadding =
+                PaddingValues(
+                    top = PayLoopSpacing.sectionSpacingMax,
+                    bottom = PayLoopSpacing.sectionSpacingMax,
+                ),
         ) {
             item {
                 PersonSummarySection(
@@ -144,7 +148,7 @@ private fun PersonSummarySection(
         verticalArrangement = Arrangement.spacedBy(PayLoopSpacing.sectionSpacingMin),
     ) {
         Column(
-            modifier = Modifier.padding(vertical = PayLoopSpacing.cardPaddingMin),
+            modifier = Modifier.padding(bottom = PayLoopSpacing.cardPaddingMin),
             verticalArrangement = Arrangement.spacedBy(PersonNameRelationshipSpacing),
         ) {
             Row(
