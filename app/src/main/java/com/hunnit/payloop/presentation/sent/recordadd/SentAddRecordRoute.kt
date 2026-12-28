@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.sent
+package com.hunnit.payloop.presentation.sent.recordadd
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -8,6 +8,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.hunnit.payloop.presentation.sent.SentEventCategory
+import com.hunnit.payloop.presentation.sent.SentRecordUiModel
+import com.hunnit.payloop.presentation.sent.toListSubtitleDate
 import java.time.LocalDate
 
 private enum class SentAddRecordStep(

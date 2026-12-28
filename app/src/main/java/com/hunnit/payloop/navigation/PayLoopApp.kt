@@ -28,8 +28,8 @@ import com.hunnit.payloop.presentation.received.sampleReceivedEvents
 import com.hunnit.payloop.presentation.received.search.ReceivedGuestSearchRoute
 import com.hunnit.payloop.presentation.received.toListItemUiModel
 import com.hunnit.payloop.presentation.received.toRecordDetailUiModel
-import com.hunnit.payloop.presentation.sent.SentAddRecordRoute
 import com.hunnit.payloop.presentation.sent.SentHistoryRoute
+import com.hunnit.payloop.presentation.sent.recordadd.SentAddRecordRoute
 import com.hunnit.payloop.presentation.sent.sampleSentRecords
 import com.hunnit.payloop.presentation.sent.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.setting.SettingRoute

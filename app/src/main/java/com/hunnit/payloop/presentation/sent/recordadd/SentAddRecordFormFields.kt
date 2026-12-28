@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.sent
+package com.hunnit.payloop.presentation.sent.recordadd
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.padding
