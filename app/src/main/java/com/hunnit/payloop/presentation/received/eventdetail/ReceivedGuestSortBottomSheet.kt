@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all
+package com.hunnit.payloop.presentation.received.eventdetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,9 +44,9 @@ private val SortIndicatorIconSize = 14.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AllSortBottomSheet(
-    selectedSort: AllSortOption,
-    onApply: (AllSortOption) -> Unit,
+fun ReceivedGuestSortBottomSheet(
+    selectedSort: ReceivedGuestSortOption,
+    onApply: (ReceivedGuestSortOption) -> Unit,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -60,14 +60,14 @@ fun AllSortBottomSheet(
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         dragHandle = { PayLoopDragHandle() },
     ) {
-        AllSortSheetContent(selectedSort = selectedSort, onApply = onApply)
+        ReceivedGuestSortSheetContent(selectedSort = selectedSort, onApply = onApply)
     }
 }
 
 @Composable
-private fun AllSortSheetContent(
-    selectedSort: AllSortOption,
-    onApply: (AllSortOption) -> Unit,
+private fun ReceivedGuestSortSheetContent(
+    selectedSort: ReceivedGuestSortOption,
+    onApply: (ReceivedGuestSortOption) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var pendingSort by remember(selectedSort) { mutableStateOf(selectedSort) }
@@ -82,7 +82,7 @@ private fun AllSortSheetContent(
                 ),
     ) {
         Text(
-            text = stringResource(R.string.all_sort_title),
+            text = stringResource(R.string.received_guest_sort_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface,
             modifier =
@@ -95,15 +95,15 @@ private fun AllSortSheetContent(
                         bottom = PayLoopSheetSpacing.titlePaddingBottom,
                     ),
         )
-        AllSortOption.entries.forEach { option ->
-            AllSortOptionRow(
+        ReceivedGuestSortOption.entries.forEach { option ->
+            ReceivedGuestSortOptionRow(
                 label = stringResource(option.labelRes),
                 selected = option == pendingSort,
                 onClick = { pendingSort = option },
             )
         }
         ActionButton(
-            label = stringResource(R.string.all_sort_apply),
+            label = stringResource(R.string.received_guest_sort_apply),
             onClick = { onApply(pendingSort) },
             modifier =
                 Modifier
@@ -114,7 +114,7 @@ private fun AllSortSheetContent(
 }
 
 @Composable
-private fun AllSortOptionRow(
+private fun ReceivedGuestSortOptionRow(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
@@ -138,12 +138,12 @@ private fun AllSortOptionRow(
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        AllSortIndicator(selected = selected)
+        ReceivedGuestSortIndicator(selected = selected)
     }
 }
 
 @Composable
-private fun AllSortIndicator(
+private fun ReceivedGuestSortIndicator(
     selected: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -180,20 +180,20 @@ private fun AllSortIndicator(
 
 @Preview(showBackground = true)
 @Composable
-private fun AllSortSheetContentPreview() {
+private fun ReceivedGuestSortSheetContentPreview() {
     PayLoopTheme {
         Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
-            AllSortSheetContent(selectedSort = AllSortOption.LATEST, onApply = {})
+            ReceivedGuestSortSheetContent(selectedSort = ReceivedGuestSortOption.DEFAULT, onApply = {})
         }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun AllSortSheetContentLowestAmountSelectedPreview() {
+private fun ReceivedGuestSortSheetContentNameDescSelectedPreview() {
     PayLoopTheme {
         Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
-            AllSortSheetContent(selectedSort = AllSortOption.LOWEST_AMOUNT, onApply = {})
+            ReceivedGuestSortSheetContent(selectedSort = ReceivedGuestSortOption.NAME_DESC, onApply = {})
         }
     }
 }

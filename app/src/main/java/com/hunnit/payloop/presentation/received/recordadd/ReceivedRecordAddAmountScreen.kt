@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.sent
+package com.hunnit.payloop.presentation.received.recordadd
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,34 +25,36 @@ import com.hunnit.payloop.R
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+import com.hunnit.payloop.presentation.received.toReceivedFormattedAmountInput
+import com.hunnit.payloop.presentation.received.toReceivedKoreanAmountText
 
 @Composable
-internal fun SentAddRecordAmountScreen(
+internal fun ReceivedRecordAddAmountScreen(
     amountText: String,
     onAmountTextChange: (String) -> Unit,
     progress: Float,
-    onBackClick: () -> Unit,
+    onCloseClick: () -> Unit,
     onNextClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    SentAddRecordStepScaffold(
+    ReceivedRecordAddStepScaffold(
         progress = progress,
-        onLeadingClick = onBackClick,
-        leadingIconRes = R.drawable.ic_arrow_back,
-        leadingContentDescription = stringResource(R.string.cd_back),
-        ctaLabel = stringResource(R.string.sent_add_next),
+        onLeadingClick = onCloseClick,
+        leadingIconRes = R.drawable.ic_close,
+        leadingContentDescription = stringResource(R.string.cd_close),
+        ctaLabel = stringResource(R.string.received_record_add_next),
         ctaEnabled = (amountText.toLongOrNull() ?: 0L) > 0,
         onCtaClick = onNextClick,
         modifier = modifier,
         footer = {
-            SentAddRecordNumberKeypad(
+            ReceivedRecordAddNumberKeypad(
                 onDigitClick = { digit -> onAmountTextChange(amountText + digit) },
                 onBackspaceClick = { onAmountTextChange(amountText.dropLast(1)) },
             )
         },
     ) {
-        SentAddRecordStepTitle(stringResource(R.string.sent_add_step_amount_title))
-        SentAddRecordAmountField(
+        ReceivedRecordAddStepTitle(stringResource(R.string.received_record_add_step_amount_title))
+        ReceivedRecordAddAmountField(
             amountText = amountText,
             onAmountTextChange = onAmountTextChange,
         )
@@ -64,7 +66,7 @@ private val AmountPresetChipSpacing = 8.dp
 private val KeypadKeyHeight = 64.dp
 
 @Composable
-private fun SentAddRecordAmountField(
+private fun ReceivedRecordAddAmountField(
     amountText: String,
     onAmountTextChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -76,13 +78,13 @@ private fun SentAddRecordAmountField(
         Box(modifier = Modifier.fillMaxWidth()) {
             if (amountText.isEmpty()) {
                 Text(
-                    text = stringResource(R.string.sent_add_amount_placeholder),
+                    text = stringResource(R.string.received_record_add_amount_big_placeholder),
                     style = MaterialTheme.typography.headlineSmall,
                     color = PayLoopTheme.extendedColors.placeholder,
                 )
             } else {
                 Text(
-                    text = amountText.toFormattedAmountInput(),
+                    text = amountText.toReceivedFormattedAmountInput(),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -91,7 +93,7 @@ private fun SentAddRecordAmountField(
         val amount = amountText.toLongOrNull() ?: 0L
         if (amount > 0) {
             Text(
-                text = amount.toKoreanAmountText(),
+                text = amount.toReceivedKoreanAmountText(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -102,7 +104,7 @@ private fun SentAddRecordAmountField(
         ) {
             val currentAmount = amountText.toLongOrNull() ?: 0L
             AmountPresets.forEach { preset ->
-                SentAddRecordAmountPresetChip(
+                ReceivedRecordAddAmountPresetChip(
                     label = "%,d원".format(preset),
                     onClick = { onAmountTextChange((currentAmount + preset).toString()) },
                 )
@@ -112,7 +114,7 @@ private fun SentAddRecordAmountField(
 }
 
 @Composable
-private fun SentAddRecordAmountPresetChip(
+private fun ReceivedRecordAddAmountPresetChip(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -137,27 +139,27 @@ private fun SentAddRecordAmountPresetChip(
 }
 
 @Composable
-private fun SentAddRecordNumberKeypad(
+private fun ReceivedRecordAddNumberKeypad(
     onDigitClick: (String) -> Unit,
     onBackspaceClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        SentAddRecordKeypadRow(labels = listOf("1", "2", "3"), onDigitClick = onDigitClick)
-        SentAddRecordKeypadRow(labels = listOf("4", "5", "6"), onDigitClick = onDigitClick)
-        SentAddRecordKeypadRow(labels = listOf("7", "8", "9"), onDigitClick = onDigitClick)
+        ReceivedRecordAddKeypadRow(labels = listOf("1", "2", "3"), onDigitClick = onDigitClick)
+        ReceivedRecordAddKeypadRow(labels = listOf("4", "5", "6"), onDigitClick = onDigitClick)
+        ReceivedRecordAddKeypadRow(labels = listOf("7", "8", "9"), onDigitClick = onDigitClick)
         Row(modifier = Modifier.fillMaxWidth()) {
-            SentAddRecordKeypadKey(
+            ReceivedRecordAddKeypadKey(
                 label = "00",
                 onClick = { onDigitClick("00") },
                 modifier = Modifier.weight(1f),
             )
-            SentAddRecordKeypadKey(
+            ReceivedRecordAddKeypadKey(
                 label = "0",
                 onClick = { onDigitClick("0") },
                 modifier = Modifier.weight(1f),
             )
-            SentAddRecordKeypadBackspaceKey(
+            ReceivedRecordAddKeypadBackspaceKey(
                 onClick = onBackspaceClick,
                 modifier = Modifier.weight(1f),
             )
@@ -166,14 +168,14 @@ private fun SentAddRecordNumberKeypad(
 }
 
 @Composable
-private fun SentAddRecordKeypadRow(
+private fun ReceivedRecordAddKeypadRow(
     labels: List<String>,
     onDigitClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(modifier = modifier.fillMaxWidth()) {
         labels.forEach { label ->
-            SentAddRecordKeypadKey(
+            ReceivedRecordAddKeypadKey(
                 label = label,
                 onClick = { onDigitClick(label) },
                 modifier = Modifier.weight(1f),
@@ -183,7 +185,7 @@ private fun SentAddRecordKeypadRow(
 }
 
 @Composable
-private fun SentAddRecordKeypadKey(
+private fun ReceivedRecordAddKeypadKey(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -204,7 +206,7 @@ private fun SentAddRecordKeypadKey(
 }
 
 @Composable
-private fun SentAddRecordKeypadBackspaceKey(
+private fun ReceivedRecordAddKeypadBackspaceKey(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -225,13 +227,13 @@ private fun SentAddRecordKeypadBackspaceKey(
 
 @Preview(showBackground = true)
 @Composable
-private fun SentAddRecordAmountScreenPreview() {
+private fun ReceivedRecordAddAmountScreenPreview() {
     PayLoopTheme {
-        SentAddRecordAmountScreen(
+        ReceivedRecordAddAmountScreen(
             amountText = "100000",
             onAmountTextChange = {},
-            progress = 2 / 3f,
-            onBackClick = {},
+            progress = 1 / 2f,
+            onCloseClick = {},
             onNextClick = {},
         )
     }

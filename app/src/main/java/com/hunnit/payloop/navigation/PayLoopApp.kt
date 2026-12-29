@@ -21,8 +21,15 @@ import com.hunnit.payloop.presentation.common.persondetail.PersonEditRoute
 import com.hunnit.payloop.presentation.common.persondetail.RecordDetailRoute
 import com.hunnit.payloop.presentation.common.persondetail.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.received.ReceivedHistoryRoute
-import com.hunnit.payloop.presentation.sent.SentAddRecordRoute
+import com.hunnit.payloop.presentation.received.eventcreate.ReceivedEventCreateRoute
+import com.hunnit.payloop.presentation.received.eventdetail.ReceivedEventDetailRoute
+import com.hunnit.payloop.presentation.received.recordadd.ReceivedRecordAddRoute
+import com.hunnit.payloop.presentation.received.sampleReceivedEvents
+import com.hunnit.payloop.presentation.received.search.ReceivedGuestSearchRoute
+import com.hunnit.payloop.presentation.received.toListItemUiModel
+import com.hunnit.payloop.presentation.received.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.sent.SentHistoryRoute
+import com.hunnit.payloop.presentation.sent.recordadd.SentAddRecordRoute
 import com.hunnit.payloop.presentation.sent.sampleSentRecords
 import com.hunnit.payloop.presentation.sent.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.setting.SettingRoute
@@ -38,6 +45,7 @@ private fun rememberPayLoopBackStack(vararg elements: PayLoopKey): NavBackStack<
 fun PayLoopApp() {
     var currentTab by rememberSaveable { mutableStateOf(PayLoopTab.ALL) }
     var sentRecords by remember { mutableStateOf(sampleSentRecords()) }
+    var receivedEvents by remember { mutableStateOf(sampleReceivedEvents()) }
 
     val allBackStack = rememberPayLoopBackStack(PayLoopKey.All)
     val receivedBackStack = rememberPayLoopBackStack(PayLoopKey.ReceivedHistory)
@@ -71,7 +79,13 @@ fun PayLoopApp() {
             entryProvider =
                 entryProvider {
                     entry<PayLoopKey.All> { AllRoute(backStack = currentBackStack) }
-                    entry<PayLoopKey.ReceivedHistory> { ReceivedHistoryRoute() }
+                    entry<PayLoopKey.ReceivedHistory> {
+                        ReceivedHistoryRoute(
+                            events = receivedEvents.map { it.toListItemUiModel() },
+                            onAddClick = { currentBackStack.add(PayLoopKey.ReceivedEventCreate) },
+                            onEventClick = { currentBackStack.add(PayLoopKey.ReceivedEventDetail(it.id)) },
+                        )
+                    }
                     entry<PayLoopKey.SentHistory> {
                         SentHistoryRoute(
                             records = sentRecords,
@@ -124,6 +138,67 @@ fun PayLoopApp() {
                             onCloseClick = { currentBackStack.removeLastOrNull() },
                             onSaveClick = { newRecord ->
                                 sentRecords = listOf(newRecord) + sentRecords
+                                currentBackStack.removeLastOrNull()
+                            },
+                        )
+                    }
+                    entry<PayLoopKey.ReceivedEventCreate> {
+                        ReceivedEventCreateRoute(
+                            onCloseClick = { currentBackStack.removeLastOrNull() },
+                            onCreateClick = { newEvent ->
+                                receivedEvents = listOf(newEvent) + receivedEvents
+                                currentBackStack.removeLastOrNull()
+                            },
+                        )
+                    }
+                    entry<PayLoopKey.ReceivedEventDetail> { key ->
+                        val event = receivedEvents.firstOrNull { it.id == key.eventId }
+                        if (event != null) {
+                            ReceivedEventDetailRoute(
+                                event = event,
+                                onBackClick = { currentBackStack.removeLastOrNull() },
+                                onAddRecordClick = { currentBackStack.add(PayLoopKey.ReceivedRecordAdd(event.id)) },
+                                onRecordClick = { record ->
+                                    currentBackStack.add(
+                                        PayLoopKey.RecordDetail(
+                                            record = record.toRecordDetailUiModel(event),
+                                            showPersonSummary = false,
+                                        ),
+                                    )
+                                },
+                                onSearchClick = { currentBackStack.add(PayLoopKey.ReceivedGuestSearch(event.id)) },
+                            )
+                        }
+                    }
+                    entry<PayLoopKey.ReceivedGuestSearch> { key ->
+                        val event = receivedEvents.firstOrNull { it.id == key.eventId }
+                        if (event != null) {
+                            ReceivedGuestSearchRoute(
+                                records = event.records,
+                                onBackClick = { currentBackStack.removeLastOrNull() },
+                                onRecordClick = { record ->
+                                    currentBackStack.add(
+                                        PayLoopKey.RecordDetail(
+                                            record = record.toRecordDetailUiModel(event),
+                                            showPersonSummary = false,
+                                        ),
+                                    )
+                                },
+                            )
+                        }
+                    }
+                    entry<PayLoopKey.ReceivedRecordAdd> { key ->
+                        ReceivedRecordAddRoute(
+                            onCloseClick = { currentBackStack.removeLastOrNull() },
+                            onSaveClick = { newRecord ->
+                                receivedEvents =
+                                    receivedEvents.map { event ->
+                                        if (event.id == key.eventId) {
+                                            event.copy(records = listOf(newRecord) + event.records)
+                                        } else {
+                                            event
+                                        }
+                                    }
                                 currentBackStack.removeLastOrNull()
                             },
                         )

@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all
+package com.hunnit.payloop.presentation.all.filter
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Row

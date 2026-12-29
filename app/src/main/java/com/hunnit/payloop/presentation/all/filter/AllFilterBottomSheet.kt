@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.all
+package com.hunnit.payloop.presentation.all.filter
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hunnit.payloop.R
+import com.hunnit.payloop.core.designsystem.component.ActionButton
 import com.hunnit.payloop.core.designsystem.component.PayLoopDragHandle
 import com.hunnit.payloop.core.designsystem.theme.PayLoopExtraShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopShapes
@@ -205,7 +206,8 @@ private fun AllFilterSheetContent(
             ) {
                 Text(text = stringResource(R.string.all_filter_reset), style = MaterialTheme.typography.titleMedium)
             }
-            Button(
+            ActionButton(
+                label = stringResource(R.string.all_filter_apply),
                 onClick = {
                     val minAmount =
                         pendingAmountRange.start.roundToLong().takeIf { it > AMOUNT_RANGE_MIN.toLong() }
@@ -214,11 +216,7 @@ private fun AllFilterSheetContent(
                     onApply(pendingCategories, pendingDirection, minAmount, maxAmount)
                 },
                 modifier = Modifier.weight(1f),
-                shape = PayLoopShapes.small,
-                contentPadding = PaddingValues(vertical = PayLoopSpacing.cardPaddingMin),
-            ) {
-                Text(text = stringResource(R.string.all_filter_apply), style = MaterialTheme.typography.titleMedium)
-            }
+            )
         }
     }
 }

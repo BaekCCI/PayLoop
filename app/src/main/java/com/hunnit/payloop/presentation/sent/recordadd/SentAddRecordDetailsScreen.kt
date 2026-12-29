@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.sent
+package com.hunnit.payloop.presentation.sent.recordadd
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +31,8 @@ import com.hunnit.payloop.core.designsystem.component.LabeledTextField
 import com.hunnit.payloop.core.designsystem.theme.PayLoopShapes
 import com.hunnit.payloop.core.designsystem.theme.PayLoopSpacing
 import com.hunnit.payloop.core.designsystem.theme.PayLoopTheme
+import com.hunnit.payloop.presentation.sent.SentEventCategory
+import com.hunnit.payloop.presentation.sent.toDisplayWithWeekday
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset

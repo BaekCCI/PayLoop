@@ -1,4 +1,4 @@
-package com.hunnit.payloop.presentation.sent
+package com.hunnit.payloop.presentation.sent.recordadd
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
