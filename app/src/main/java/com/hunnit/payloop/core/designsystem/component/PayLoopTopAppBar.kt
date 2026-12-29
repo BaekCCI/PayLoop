@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,12 +31,13 @@ fun PayLoopTopAppBar(
     title: String,
     onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
+    backgroundColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
 ) {
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .background(backgroundColor)
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .height(PayLoopSpacing.topAppBarHeight)
                 .padding(horizontal = PayLoopSpacing.screenMargin),

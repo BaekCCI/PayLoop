@@ -84,7 +84,11 @@ fun AllScreen(
             Column(
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                PayLoopTopAppBar(title = stringResource(R.string.app_name), onSearchClick = onSearchClick)
+                PayLoopTopAppBar(
+                    title = stringResource(R.string.app_name),
+                    onSearchClick = onSearchClick,
+                    backgroundColor = MaterialTheme.colorScheme.background,
+                )
                 PayLoopSegmentedControl(
                     segments = AllSegment.entries.map { stringResource(it.labelRes) },
                     selectedIndex = selectedSegment.ordinal,
