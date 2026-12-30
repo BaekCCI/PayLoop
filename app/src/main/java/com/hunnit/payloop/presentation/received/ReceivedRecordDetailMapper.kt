@@ -16,4 +16,5 @@ fun ReceivedEventRecordUiModel.toRecordDetailUiModel(event: ReceivedEventUiModel
         personReceivedTotalText = "₩0",
         personSentTotalText = "₩0",
         personRecordCount = 0,
+        eventId = event.id,
     )

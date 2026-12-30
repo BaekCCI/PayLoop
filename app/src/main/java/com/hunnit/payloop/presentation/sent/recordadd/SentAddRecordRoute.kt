@@ -89,6 +89,12 @@ fun SentAddRecordRoute(
                             name = name,
                             subtitle = "$categoryLabel · ${selectedDate.toListSubtitleDate()}",
                             amountText = "₩%,d".format(amount),
+                            relationship = relationship,
+                            amount = amount,
+                            date = selectedDate,
+                            category = category,
+                            customCategory = customCategory,
+                            memo = memo,
                         ),
                     )
                 },
