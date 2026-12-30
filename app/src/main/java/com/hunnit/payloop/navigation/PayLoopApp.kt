@@ -1,10 +1,13 @@
 package com.hunnit.payloop.navigation
 
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,6 +42,8 @@ import com.hunnit.payloop.presentation.sent.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.setting.SettingRoute
 import kotlinx.serialization.serializer
 
+private const val BACK_TO_EXIT_INTERVAL_MS = 2000L
+
 @Composable
 private fun rememberPayLoopBackStack(vararg elements: PayLoopKey): NavBackStack<PayLoopKey> =
     rememberSerializable(serializer = serializer()) {
@@ -64,6 +69,17 @@ fun PayLoopApp() {
             PayLoopTab.SETTING -> settingBackStack
         }
     val isRootScreen = currentBackStack.lastOrNull() == currentTab.rootKey
+
+    val activity = LocalActivity.current
+    var lastBackPressedAt by remember { mutableLongStateOf(0L) }
+    BackHandler(enabled = isRootScreen) {
+        val now = System.currentTimeMillis()
+        if (now - lastBackPressedAt <= BACK_TO_EXIT_INTERVAL_MS) {
+            activity?.finish()
+        } else {
+            lastBackPressedAt = now
+        }
+    }
 
     Scaffold(
         bottomBar = {
