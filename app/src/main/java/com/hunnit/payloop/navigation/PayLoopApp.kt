@@ -23,6 +23,7 @@ import com.hunnit.payloop.presentation.common.persondetail.RecordDetailRoute
 import com.hunnit.payloop.presentation.common.persondetail.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.received.ReceivedHistoryRoute
 import com.hunnit.payloop.presentation.received.eventcreate.ReceivedEventCreateRoute
+import com.hunnit.payloop.presentation.received.eventcreate.ReceivedEventEditRoute
 import com.hunnit.payloop.presentation.received.eventdetail.ReceivedEventDetailRoute
 import com.hunnit.payloop.presentation.received.recordadd.ReceivedRecordAddRoute
 import com.hunnit.payloop.presentation.received.recordadd.ReceivedRecordEditRoute
@@ -222,6 +223,27 @@ fun PayLoopApp() {
                                     )
                                 },
                                 onSearchClick = { currentBackStack.add(PayLoopKey.ReceivedGuestSearch(event.id)) },
+                                onEditClick = { currentBackStack.add(PayLoopKey.ReceivedEventEdit(event.id)) },
+                                onDeleteClick = {
+                                    receivedEvents = receivedEvents.filterNot { it.id == event.id }
+                                    currentBackStack.removeLastOrNull()
+                                },
+                            )
+                        }
+                    }
+                    entry<PayLoopKey.ReceivedEventEdit> { key ->
+                        val event = receivedEvents.firstOrNull { it.id == key.eventId }
+                        if (event != null) {
+                            ReceivedEventEditRoute(
+                                event = event,
+                                onCloseClick = { currentBackStack.removeLastOrNull() },
+                                onSaveClick = { updatedEvent ->
+                                    receivedEvents =
+                                        receivedEvents.map {
+                                            if (it.id == updatedEvent.id) updatedEvent else it
+                                        }
+                                    currentBackStack.removeLastOrNull()
+                                },
                             )
                         }
                     }

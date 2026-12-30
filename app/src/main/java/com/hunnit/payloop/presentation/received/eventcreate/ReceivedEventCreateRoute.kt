@@ -194,13 +194,14 @@ internal fun ReceivedEventCreateDetailsScreen(
     onBackClick: () -> Unit,
     onCreateClick: () -> Unit,
     modifier: Modifier = Modifier,
+    ctaLabel: String = stringResource(R.string.received_event_create_cta),
 ) {
     ReceivedRecordAddStepScaffold(
         progress = progress,
         onLeadingClick = onBackClick,
         leadingIconRes = R.drawable.ic_arrow_back,
         leadingContentDescription = stringResource(R.string.cd_back),
-        ctaLabel = stringResource(R.string.received_event_create_cta),
+        ctaLabel = ctaLabel,
         ctaEnabled = isCreateEnabled,
         onCtaClick = onCreateClick,
         modifier = modifier,
@@ -220,10 +221,10 @@ internal fun ReceivedEventCreateDetailsScreen(
     }
 }
 
-private val CategoryCardCheckIconSize = 20.dp
+internal val CategoryCardCheckIconSize = 20.dp
 
 @Composable
-private fun ReceivedEventCategoryCard(
+internal fun ReceivedEventCategoryCard(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
@@ -270,10 +271,10 @@ private fun ReceivedEventCategoryCard(
     }
 }
 
-private val CustomCategoryBorderWidth = 2.dp
+internal val CustomCategoryBorderWidth = 2.dp
 
 @Composable
-private fun ReceivedEventCustomCategoryCard(
+internal fun ReceivedEventCustomCategoryCard(
     value: String,
     onValueChange: (String) -> Unit,
     selected: Boolean,
@@ -346,7 +347,7 @@ private fun ReceivedEventCustomCategoryCard(
 }
 
 @Composable
-private fun ReceivedEventDateField(
+internal fun ReceivedEventDateField(
     label: String,
     date: LocalDate,
     onClick: () -> Unit,
