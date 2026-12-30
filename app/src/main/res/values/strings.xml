@@ -126,6 +126,10 @@
     <string name="received_event_create_title_placeholder">예: 민준 결혼식</string>
     <string name="received_event_create_date_label">날짜</string>
 
+    <string name="received_event_edit_save">저장하기</string>
+    <string name="received_event_edit_delete_dialog_title">모임을 삭제할까요?</string>
+    <string name="received_event_edit_delete_dialog_message">삭제하면 이 모임의 받은 기록도 함께 삭제되며 복구할 수 없어요.</string>
+
     <string name="received_event_detail_total_label">받은 금액 합계</string>
     <string name="received_event_detail_guest_count_label">인원</string>
     <string name="received_event_detail_date_label">날짜</string>

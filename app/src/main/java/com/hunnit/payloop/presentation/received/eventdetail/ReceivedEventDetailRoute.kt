@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -42,11 +44,11 @@ import com.hunnit.payloop.domain.model.RecordDirection
 import com.hunnit.payloop.presentation.common.component.PayLoopRecordListItem
 import com.hunnit.payloop.presentation.received.ReceivedEventRecordUiModel
 import com.hunnit.payloop.presentation.received.ReceivedEventUiModel
+import com.hunnit.payloop.presentation.received.eventcreate.ReceivedEventDeleteConfirmDialog
 import com.hunnit.payloop.presentation.received.guestCount
 import com.hunnit.payloop.presentation.received.sampleReceivedEvents
 import com.hunnit.payloop.presentation.received.totalAmount
 
-private val TopAppBarTrailingSpacerSize = 48.dp
 private val SearchFieldIconSize = 16.dp
 private val FabMargin = 16.dp
 private val FabSize = 56.dp
@@ -62,6 +64,8 @@ fun ReceivedEventDetailRoute(
     onAddRecordClick: () -> Unit,
     onRecordClick: (ReceivedEventRecordUiModel) -> Unit,
     onSearchClick: () -> Unit,
+    onEditClick: () -> Unit,
+    onDeleteClick: () -> Unit,
 ) {
     ReceivedEventDetailScreen(
         event = event,
@@ -69,6 +73,8 @@ fun ReceivedEventDetailRoute(
         onAddRecordClick = onAddRecordClick,
         onRecordClick = onRecordClick,
         onSearchClick = onSearchClick,
+        onEditClick = onEditClick,
+        onDeleteClick = onDeleteClick,
     )
 }
 
@@ -79,10 +85,14 @@ fun ReceivedEventDetailScreen(
     onAddRecordClick: () -> Unit,
     onRecordClick: (ReceivedEventRecordUiModel) -> Unit,
     onSearchClick: () -> Unit,
+    onEditClick: () -> Unit,
+    onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var sortOption by remember { mutableStateOf(ReceivedGuestSortOption.DEFAULT) }
     var showSortSheet by remember { mutableStateOf(false) }
+    var showMoreMenu by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
     val sortedRecords =
         remember(event.records, sortOption) {
             event.records.sortedByGuestOption(sortOption)
@@ -99,7 +109,52 @@ fun ReceivedEventDetailScreen(
                 onBackClick = onBackClick,
                 title = event.title,
                 backgroundColor = MaterialTheme.colorScheme.background,
-                trailingContent = { Box(modifier = Modifier.size(TopAppBarTrailingSpacerSize)) },
+                trailingContent = {
+                    Box {
+                        IconButton(onClick = { showMoreMenu = true }) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_more_vert),
+                                contentDescription = stringResource(R.string.cd_more),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.record_detail_edit)) },
+                                leadingIcon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_edit),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                },
+                                onClick = {
+                                    showMoreMenu = false
+                                    onEditClick()
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = stringResource(R.string.record_detail_delete),
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_delete),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.error,
+                                    )
+                                },
+                                onClick = {
+                                    showMoreMenu = false
+                                    showDeleteDialog = true
+                                },
+                            )
+                        }
+                    }
+                },
             )
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -183,6 +238,16 @@ fun ReceivedEventDetailScreen(
                 showSortSheet = false
             },
             onDismissRequest = { showSortSheet = false },
+        )
+    }
+
+    if (showDeleteDialog) {
+        ReceivedEventDeleteConfirmDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            onConfirm = {
+                showDeleteDialog = false
+                onDeleteClick()
+            },
         )
     }
 }
@@ -349,6 +414,8 @@ private fun ReceivedEventDetailScreenPreview() {
             onAddRecordClick = {},
             onRecordClick = {},
             onSearchClick = {},
+            onEditClick = {},
+            onDeleteClick = {},
         )
     }
 }
@@ -363,6 +430,8 @@ private fun ReceivedEventDetailScreenEmptyPreview() {
             onAddRecordClick = {},
             onRecordClick = {},
             onSearchClick = {},
+            onEditClick = {},
+            onDeleteClick = {},
         )
     }
 }
