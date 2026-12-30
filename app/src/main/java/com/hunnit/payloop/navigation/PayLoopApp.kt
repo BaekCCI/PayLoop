@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
+import com.hunnit.payloop.domain.model.RecordDirection
 import com.hunnit.payloop.presentation.all.AllRoute
 import com.hunnit.payloop.presentation.all.search.AllSearchRoute
 import com.hunnit.payloop.presentation.common.persondetail.PersonDetailRoute
@@ -24,12 +25,14 @@ import com.hunnit.payloop.presentation.received.ReceivedHistoryRoute
 import com.hunnit.payloop.presentation.received.eventcreate.ReceivedEventCreateRoute
 import com.hunnit.payloop.presentation.received.eventdetail.ReceivedEventDetailRoute
 import com.hunnit.payloop.presentation.received.recordadd.ReceivedRecordAddRoute
+import com.hunnit.payloop.presentation.received.recordadd.ReceivedRecordEditRoute
 import com.hunnit.payloop.presentation.received.sampleReceivedEvents
 import com.hunnit.payloop.presentation.received.search.ReceivedGuestSearchRoute
 import com.hunnit.payloop.presentation.received.toListItemUiModel
 import com.hunnit.payloop.presentation.received.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.sent.SentHistoryRoute
 import com.hunnit.payloop.presentation.sent.recordadd.SentAddRecordRoute
+import com.hunnit.payloop.presentation.sent.recordadd.SentRecordEditRoute
 import com.hunnit.payloop.presentation.sent.sampleSentRecords
 import com.hunnit.payloop.presentation.sent.toRecordDetailUiModel
 import com.hunnit.payloop.presentation.setting.SettingRoute
@@ -128,10 +131,62 @@ fun PayLoopApp() {
                         RecordDetailRoute(
                             record = key.record,
                             onBackClick = { currentBackStack.removeLastOrNull() },
-                            onEditClick = {},
+                            onEditClick = {
+                                currentBackStack.add(
+                                    PayLoopKey.RecordEdit(
+                                        recordId = key.record.recordId,
+                                        direction = key.record.direction,
+                                        eventId = key.record.eventId,
+                                    ),
+                                )
+                            },
                             onDeleteClick = { currentBackStack.removeLastOrNull() },
                             showPersonSummary = key.showPersonSummary,
                         )
+                    }
+                    entry<PayLoopKey.RecordEdit> { key ->
+                        when (key.direction) {
+                            RecordDirection.SENT -> {
+                                val record = sentRecords.firstOrNull { it.id == key.recordId }
+                                if (record != null) {
+                                    SentRecordEditRoute(
+                                        record = record,
+                                        onCloseClick = { currentBackStack.removeLastOrNull() },
+                                        onSaveClick = { updated ->
+                                            sentRecords =
+                                                sentRecords.map { if (it.id == updated.id) updated else it }
+                                            repeat(2) { currentBackStack.removeLastOrNull() }
+                                        },
+                                    )
+                                }
+                            }
+                            RecordDirection.RECEIVED -> {
+                                val event = receivedEvents.firstOrNull { it.id == key.eventId }
+                                val record = event?.records?.firstOrNull { it.id == key.recordId }
+                                if (event != null && record != null) {
+                                    ReceivedRecordEditRoute(
+                                        record = record,
+                                        onCloseClick = { currentBackStack.removeLastOrNull() },
+                                        onSaveClick = { updated ->
+                                            receivedEvents =
+                                                receivedEvents.map { current ->
+                                                    if (current.id == event.id) {
+                                                        current.copy(
+                                                            records =
+                                                                current.records.map {
+                                                                    if (it.id == updated.id) updated else it
+                                                                },
+                                                        )
+                                                    } else {
+                                                        current
+                                                    }
+                                                }
+                                            repeat(2) { currentBackStack.removeLastOrNull() }
+                                        },
+                                    )
+                                }
+                            }
+                        }
                     }
                     entry<PayLoopKey.SentAddRecord> {
                         SentAddRecordRoute(

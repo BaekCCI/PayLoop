@@ -91,6 +91,7 @@ fun ReceivedRecordAddRoute(
                             name = personQuery,
                             relationship = personRelationship,
                             amount = amountText.toLongOrNull() ?: 0L,
+                            memo = memo,
                         ),
                     )
                 },

@@ -13,6 +13,7 @@ data class ReceivedEventRecordUiModel(
     val name: String,
     val relationship: String,
     val amount: Long,
+    val memo: String = "",
 )
 
 val ReceivedEventUiModel.totalAmount: Long

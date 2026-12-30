@@ -16,6 +16,7 @@ data class RecordDetailUiModel(
     val personReceivedTotalText: String,
     val personSentTotalText: String,
     val personRecordCount: Int,
+    val eventId: String? = null,
 )
 
 fun PersonDetailUiModel.toRecordDetailUiModel(record: PersonRecordUiModel): RecordDetailUiModel =
